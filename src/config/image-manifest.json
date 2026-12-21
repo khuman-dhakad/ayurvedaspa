@@ -1,0 +1,294 @@
+{
+  "about-sanctuary": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/about-sanctuary-480.avif",
+      "960": "/images/optimized/about-sanctuary-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/about-sanctuary-480.webp",
+      "960": "/images/optimized/about-sanctuary-960.webp"
+    },
+    "fallback": "/images/optimized/about-sanctuary-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAwABABoJQBOgCgAAP7r6twrGmbxeYkkW8D8QAA="
+  },
+  "gallery-1": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/gallery-1-480.avif",
+      "960": "/images/optimized/gallery-1-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-1-480.webp",
+      "960": "/images/optimized/gallery-1-960.webp"
+    },
+    "fallback": "/images/optimized/gallery-1-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAwABABoJQBOgCgAAP7syh7S6zz34vMSSLe0qAA="
+  },
+  "gallery-2": {
+    "width": 900,
+    "height": 1200,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/gallery-2-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-2-480.webp"
+    },
+    "fallback": "/images/optimized/gallery-2-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAgCdASoQABUAPxFwsFAsJiSisAgBgCIJQBOgBhacAP7lMqWwLtDIPIav0+7/pvaY0hROBDJmhgfAAAA="
+  },
+  "gallery-3": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/gallery-3-480.avif",
+      "960": "/images/optimized/gallery-3-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-3-480.webp",
+      "960": "/images/optimized/gallery-3-960.webp"
+    },
+    "fallback": "/images/optimized/gallery-3-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAwACABoJQBOgCgAAP7sMZI5h6Du3AAAAA=="
+  },
+  "gallery-4": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/gallery-4-480.avif",
+      "960": "/images/optimized/gallery-4-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-4-480.webp",
+      "960": "/images/optimized/gallery-4-960.webp"
+    },
+    "fallback": "/images/optimized/gallery-4-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAwABABoJQBOgCHh3L0uAP7ZCNM9Uki3tgcgAAA="
+  },
+  "gallery-5": {
+    "width": 900,
+    "height": 1200,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/gallery-5-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-5-480.webp"
+    },
+    "fallback": "/images/optimized/gallery-5-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAgCdASoQABUAPxFysFAsJqSisAgBgCIJQBOgBb3AAP7m7hFTbiDKR18Q6zSj8cHrYTcXA+/6IkUAAAA="
+  },
+  "gallery-6": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/gallery-6-480.avif",
+      "960": "/images/optimized/gallery-6-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/gallery-6-480.webp",
+      "960": "/images/optimized/gallery-6-960.webp"
+    },
+    "fallback": "/images/optimized/gallery-6-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAwABABoJQBOgCHh3iLMAAD+y4PypKO0g7qwAAA="
+  },
+  "hero": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [480, 960, 1440, 1920],
+    "avif": {
+      "480": "/images/optimized/hero-480.avif",
+      "960": "/images/optimized/hero-960.avif",
+      "1440": "/images/optimized/hero-1440.avif",
+      "1920": "/images/optimized/hero-1920.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/hero-480.webp",
+      "960": "/images/optimized/hero-960.webp",
+      "1440": "/images/optimized/hero-1440.webp",
+      "1920": "/images/optimized/hero-1920.webp"
+    },
+    "fallback": "/images/optimized/hero-1920.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAkABABoJQAAgAAA/u8Ec/uT9EYAAAA="
+  },
+  "service-abhyanga": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-abhyanga-480.avif",
+      "960": "/images/optimized/service-abhyanga-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-abhyanga-480.webp",
+      "960": "/images/optimized/service-abhyanga-960.webp"
+    },
+    "fallback": "/images/optimized/service-abhyanga-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAwABABoJQBOgCgAAP7rnFtYOibxeYkkW94jaAA="
+  },
+  "service-couple": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-couple-480.avif",
+      "960": "/images/optimized/service-couple-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-couple-480.webp",
+      "960": "/images/optimized/service-couple-960.webp"
+    },
+    "fallback": "/images/optimized/service-couple-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAwABABoJQBOgCHh3L0uAP7ZCNM9Uki3tgcgAAA="
+  },
+  "service-kerala": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-kerala-480.avif",
+      "960": "/images/optimized/service-kerala-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-kerala-480.webp",
+      "960": "/images/optimized/service-kerala-960.webp"
+    },
+    "fallback": "/images/optimized/service-kerala-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAwABABoJQBOgCgAAP7sfb5uyugy4Oploz6KPAA="
+  },
+  "service-membership": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-membership-480.avif",
+      "960": "/images/optimized/service-membership-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-membership-480.webp",
+      "960": "/images/optimized/service-membership-960.webp"
+    },
+    "fallback": "/images/optimized/service-membership-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABQAQCdASoQAAwACABoJQBdgCgAAP7syhGOY0RbsCAAAA=="
+  },
+  "service-panchakarma": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-panchakarma-480.avif",
+      "960": "/images/optimized/service-panchakarma-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-panchakarma-480.webp",
+      "960": "/images/optimized/service-panchakarma-960.webp"
+    },
+    "fallback": "/images/optimized/service-panchakarma-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAwABABoJYwC7AFAAAD+7MoRjmallQLI0YAA"
+  },
+  "service-reflexology": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-reflexology-480.avif",
+      "960": "/images/optimized/service-reflexology-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-reflexology-480.webp",
+      "960": "/images/optimized/service-reflexology-960.webp"
+    },
+    "fallback": "/images/optimized/service-reflexology-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABQAQCdASoQAAwABABoJQBOgC6gAP7sfbt5umbxeYkiyfgA"
+  },
+  "service-shirodhara": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-shirodhara-480.avif",
+      "960": "/images/optimized/service-shirodhara-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-shirodhara-480.webp",
+      "960": "/images/optimized/service-shirodhara-960.webp"
+    },
+    "fallback": "/images/optimized/service-shirodhara-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAABwAQCdASoQAAwABABoJYwC7AFAAAD+7hPVCXM/DvDL7YAA"
+  },
+  "service-udvartana": {
+    "width": 1200,
+    "height": 900,
+    "widths": [480, 960],
+    "avif": {
+      "480": "/images/optimized/service-udvartana-480.avif",
+      "960": "/images/optimized/service-udvartana-960.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/service-udvartana-480.webp",
+      "960": "/images/optimized/service-udvartana-960.webp"
+    },
+    "fallback": "/images/optimized/service-udvartana-960.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAwABABoJQBOgCgAAP7qeTlf0XS4OpltiE/cAAA="
+  },
+  "therapist-1": {
+    "width": 800,
+    "height": 1000,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/therapist-1-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/therapist-1-480.webp"
+    },
+    "fallback": "/images/optimized/therapist-1-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoQABQAPxF6tFAsKCUisAgBgCIJZwC06BAI1v3WToAA/jl1CTH86zUk532gewcH/UdYIYEq8AA="
+  },
+  "therapist-2": {
+    "width": 800,
+    "height": 1000,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/therapist-2-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/therapist-2-480.webp"
+    },
+    "fallback": "/images/optimized/therapist-2-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoQABQAPxFOv1osIqgkmAGAIglnAL5IEAjv15VbGGgA/oDMF0HTJgKmNfBWW8OIe+V1XXZoQAA="
+  },
+  "therapist-3": {
+    "width": 800,
+    "height": 1000,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/therapist-3-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/therapist-3-480.webp"
+    },
+    "fallback": "/images/optimized/therapist-3-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoQABQAPxF0tFAsJyUisAgBgCIJZwClrCzzzsROK+AA/sY6xfi3DxAQ80nCIzrTvgzkp68Kx+r3aNAA"
+  },
+  "therapist-4": {
+    "width": 800,
+    "height": 1000,
+    "widths": [480],
+    "avif": {
+      "480": "/images/optimized/therapist-4-480.avif"
+    },
+    "webp": {
+      "480": "/images/optimized/therapist-4-480.webp"
+    },
+    "fallback": "/images/optimized/therapist-4-480.webp",
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACQAwCdASoQABQAPxF0tFAsJyUisAgBgCIJZwC3uBAI8Ja6BmbwAP6AzBdBdetJeCHcf26kL3uBR2k7iqAAAA=="
+  }
+}

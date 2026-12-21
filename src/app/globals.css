@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #f7f1e5;
+  --bg-sand: #ede3d0;
+  --brand-forest: #1f3a2e;
+  --brand-forest-deep: #162920;
+  --brand-forest-soft: #2a4b3c;
+  --brand-gold: #b8934a;
+  --brand-gold-light: #d6b876;
+  --text-gold-aa: #7a5c24;
+  --brand-terracotta: #c2703d;
+  --btn-terracotta-aa: #9e4f22;
+  --text-charcoal: #2b2b2b;
+  --text-muted: #4a524d;
+  --border-hairline: rgba(184, 147, 74, 0.35);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-sand: var(--bg-sand);
+  --color-forest: var(--brand-forest);
+  --color-forest-deep: var(--brand-forest-deep);
+  --color-forest-soft: var(--brand-forest-soft);
+  --color-gold: var(--brand-gold);
+  --color-gold-light: var(--brand-gold-light);
+  --color-gold-aa: var(--text-gold-aa);
+  --color-terracotta: var(--brand-terracotta);
+  --color-terracotta-aa: var(--btn-terracotta-aa);
+  --color-charcoal: var(--text-charcoal);
+  --color-muted: var(--text-muted);
+
+  --font-heading: var(--font-heading), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body), "Jost", system-ui, -apple-system, sans-serif;
+  --font-hindi: var(--font-hindi), "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--text-charcoal);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [lang="hi"],
+  [lang="hi"] body {
+    font-family: var(--font-hindi), var(--font-sans);
+    line-height: 1.72;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  [lang="hi"] h1,
+  [lang="hi"] h2,
+  [lang="hi"] h3,
+  [lang="hi"] h4 {
+    font-family: var(--font-hindi), var(--font-heading);
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display-xl {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.6rem + 3.1vw, 4.25rem);
+  line-height: 1.08;
+}
+
+.font-display-lg {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.85rem);
+  line-height: 1.15;
+}
+
+.font-display-md {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  line-height: 1.25;
+}
+
+[lang="hi"] .font-display-xl,
+[lang="hi"] .font-display-lg,
+[lang="hi"] .font-display-md {
+  font-family: var(--font-hindi), var(--font-heading);
+  line-height: 1.25;
+}
+
+/* Native accessible details/summary accordion animation */
+details.ayur-accordion::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.ayur-accordion:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.ayur-accordion::details-content {
+    transition:
+      block-size 0.28s ease-in-out,
+      content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+summary.ayur-summary {
+  list-style: none;
+}
+summary.ayur-summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Mobile dialog drawer */
+dialog.ayur-drawer {
+  inset: 0;
+  margin: 0;
+  margin-left: auto;
+  width: min(22rem, 86vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: var(--brand-forest);
+  color: var(--bg-ivory);
+}
+
+dialog.ayur-drawer::backdrop {
+  background: rgba(22, 41, 32, 0.65);
+  backdrop-filter: blur(2px);
 }
