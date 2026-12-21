@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ayurveda — Bhopal Ayurvedic Spa & Wellness Sanctuary
 
-## Getting Started
+A 100% static, mobile-first Next.js (App Router) website for **Ayurveda** (_"Healing rooted in tradition"_), M.P. Nagar, Bhopal.
 
-First, run the development server:
+## Stack & Architecture
+
+- **Framework:** Next.js 16 (`output: "export"`, `trailingSlash: true`) + TypeScript (`strict: true`) + Tailwind CSS v4
+- **Output:** Pure static HTML/CSS/JS in `out/` — zero backend, zero API routes, zero runtime secrets
+- **Images:** Pre-optimized at build time via `sharp` (`scripts/optimize-images.mjs`) into responsive AVIF & WebP (`480w`, `960w`, `1440w`, `1920w` hero) + `public/images/og-default.png`
+- **Blog:** Static MDX articles in `src/content/blog/` compiled at build time
+- **Bilingual:** English at `/` and Hindi key pages at `/hi/`, `/hi/services/`, `/hi/packages/`, `/hi/about/`, `/hi/contact/` with `hreflang` alternates
+- **Security:** Post-build SHA-256 hash-based `Content-Security-Policy` (no `'unsafe-inline'` for scripts) written to `out/_headers` for Cloudflare Pages / Netlify, plus `public/.well-known/security.txt` and Dependabot
+
+## Local Setup
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build the static export (`out/`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Serve `out/` locally with production `_headers` applied:
 
-## Learn More
+```bash
+node scripts/serve-with-headers.mjs
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Replacing Demo Data, Branding & Colors
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **All business info, NAP, services, prices, packages, therapists, testimonials, gallery, FAQs:** Edit `src/config/site.ts`.
+- **Colors & Typography tokens:** Edit CSS custom properties in `src/app/globals.css` (`--bg-ivory`, `--bg-sand`, `--brand-forest`, `--brand-gold`, `--brand-terracotta`).
+- **Adding a Service:** Append a `ServiceItem` entry to `siteConfig.services` in `src/config/site.ts` and drop a matching `service-<key>.png` into `src/assets/placeholders/sources/`.
+- **Adding a Blog Article:** Add a `.mdx` file in `src/content/blog/` with frontmatter (`title`, `description`, `publishedAt`, `readingTime`, `category`, `author`, `imageKey`).
+- **Replacing Placeholder Images:** See [src/assets/placeholders/README.md](src/assets/placeholders/README.md) for exact pixel dimensions and aspect ratios, then run `npm run optimize:images`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment Variables (`.env.example`)
 
-## Deploy on Vercel
+All variables are public (`NEXT_PUBLIC_*`) and optional:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `NEXT_PUBLIC_SITE_URL` — Canonical site URL (e.g., `https://ayurveda-bhopal.in`)
+- `NEXT_PUBLIC_FORM_ENDPOINT` — Optional Web3Forms / Formspree endpoint. If unset, the booking form prepares a direct WhatsApp message (`wa.me`) without external submission.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` — Optional Cloudflare Turnstile public site key.
+- `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` — Optional Cloudflare Web Analytics token.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Testing & Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test              # Vitest unit tests
+npx playwright test   # E2E tests (390px & 1440px)
+npm audit --audit-level=high
+```
+
+## Deployment (Cloudflare Pages / Netlify)
+
+1. Connect the repository to **Cloudflare Pages** (recommended) or **Netlify**.
+2. Set build command to `npm run build` and build output directory to `out`.
+3. `out/_headers` is automatically generated in `postbuild` with SHA-256 script hashes and immutable asset caching.
