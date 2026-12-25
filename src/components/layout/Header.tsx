@@ -34,10 +34,21 @@ export function Header({ locale, currentPath, transparentOnTop = false }: Header
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => {
+      const y = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        document.body.scrollTop || 0
+      );
+      setScrolled(y > 32);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, { capture: true });
+    };
   }, []);
 
   const openDrawer = () => {
@@ -86,7 +97,7 @@ export function Header({ locale, currentPath, transparentOnTop = false }: Header
                   isTransparent ? "text-ivory/80" : "text-gold-aa"
                 }`}
               >
-                M.P. Nagar · Bhopal
+                {locale === "hi" ? "एम.पी. नगर · भोपाल" : "M.P. Nagar · Bhopal"}
               </span>
             </div>
           </Link>
@@ -181,7 +192,7 @@ export function Header({ locale, currentPath, transparentOnTop = false }: Header
                   : "bg-forest text-ivory hover:bg-forest-soft"
               }`}
             >
-              {locale === "hi" ? "व्हाट्सएप बुकिंग" : "Book on WhatsApp"}
+              {locale === "hi" ? "WhatsApp बुकिंग" : "Book on WhatsApp"}
             </a>
 
             <button
@@ -255,7 +266,7 @@ export function Header({ locale, currentPath, transparentOnTop = false }: Header
               rel="noopener noreferrer"
               className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-ivory px-4 text-sm font-medium text-forest"
             >
-              {locale === "hi" ? "व्हाट्सएप पर बुक करें" : "Book on WhatsApp"}
+              {locale === "hi" ? "WhatsApp पर बुक करें" : "Book on WhatsApp"}
             </a>
             <a
               href={siteConfig.contact.phoneHref}

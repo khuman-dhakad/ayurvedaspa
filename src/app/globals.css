@@ -61,7 +61,7 @@
   [lang="hi"],
   [lang="hi"] body {
     font-family: var(--font-hindi), var(--font-sans);
-    line-height: 1.72;
+    line-height: 1.75;
   }
 
   h1,
@@ -74,18 +74,28 @@
     overflow-wrap: break-word;
   }
 
-  [lang="hi"] h1,
-  [lang="hi"] h2,
-  [lang="hi"] h3,
-  [lang="hi"] h4 {
-    font-family: var(--font-hindi), var(--font-heading);
-    letter-spacing: 0;
-  }
-
   :focus-visible {
     outline: 2px solid var(--brand-gold);
     outline-offset: 3px;
   }
+}
+
+/* Devanagari typography: never letter-space, uppercase, or italicize */
+:lang(hi),
+:lang(hi) *:not([lang="en"]) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  font-family: var(--font-hindi), var(--font-sans);
+}
+
+:lang(hi) p,
+:lang(hi) li,
+:lang(hi) span,
+:lang(hi) label,
+:lang(hi) blockquote,
+:lang(hi) address {
+  line-height: 1.75;
 }
 
 .font-display-xl {
@@ -106,11 +116,16 @@
   line-height: 1.25;
 }
 
-[lang="hi"] .font-display-xl,
-[lang="hi"] .font-display-lg,
-[lang="hi"] .font-display-md {
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(hi) h3,
+:lang(hi) h4,
+:lang(hi) .font-display-xl,
+:lang(hi) .font-display-lg,
+:lang(hi) .font-display-md {
   font-family: var(--font-hindi), var(--font-heading);
-  line-height: 1.25;
+  line-height: 1.45 !important;
+  font-weight: 500;
 }
 
 /* Native accessible details/summary accordion animation */

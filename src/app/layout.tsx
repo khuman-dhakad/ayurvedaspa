@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fontVariables} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${fontVariables} antialiased`}>
+      <body className="min-h-screen flex flex-col">
         <JsonLd data={getLocalBusinessSchema()} />
         {children}
       </body>
