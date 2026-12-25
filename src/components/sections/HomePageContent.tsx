@@ -18,7 +18,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
   const featuredServices = siteConfig.services.filter((s) => s.featured);
   const heroWhatsapp = buildWhatsAppUrl(
     isHi
-      ? "नमस्ते आयुर्वेद भोपाल, मैं थेरेपी सत्र बुक करना चाहता/चाहती हूँ।"
+      ? "नमस्ते आयुर्वेद भोपाल, मुझे एक उपचार सत्र बुक करना है।"
       : "Hello Ayurveda Bhopal, I would like to book an Ayurvedic therapy session."
   );
 
@@ -54,21 +54,21 @@ export function HomePageContent({ locale }: { locale: Locale }) {
         <Container className="relative z-10">
           <div className="max-w-3xl min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-gold-light">
-              {isHi ? "एम.पी. नगर, ज़ोन-II · भोपाल" : "M.P. Nagar, Zone-II · Bhopal"}
+              {isHi ? "एम.पी. नगर, ज़ोन-2 · भोपाल" : "M.P. Nagar, Zone-II · Bhopal"}
             </p>
             <h1 className="mt-4 font-display-xl font-medium text-ivory">
               {siteConfig.brand.tagline[locale]}
             </h1>
             <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-ivory/90">
               {isHi
-                ? "भोपाल के हृदय में प्रामाणिक केरल आयुर्वेद, गरम औषधीय तैलम और प्रशिक्षित चिकित्सकों द्वारा शांत, निजी उपचार अनुभव।"
+                ? "भोपाल के दिल में प्रामाणिक केरल आयुर्वेद। गुनगुने औषधीय तेल और प्रशिक्षित थेरेपिस्ट के साथ शांत और निजी माहौल में उपचार का अनुभव।"
                 : "Authentic Kerala Ayurveda in the heart of Bhopal—warm herb-infused oils, unhurried Abhyanga & Shirodhara rituals, and Kerala-trained practitioners."}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <Button variant="terracotta" href={heroWhatsapp} external>
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>{isHi ? "व्हाट्सएप पर बुक करें" : "Book on WhatsApp"}</span>
+                <span>{isHi ? "WhatsApp पर बुक करें" : "Book on WhatsApp"}</span>
               </Button>
               <Button variant="outlineLight" href={siteConfig.contact.phoneHref}>
                 <Phone className="h-4 w-4" aria-hidden="true" />
@@ -83,12 +83,12 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           {/* Trust strip */}
           <dl className="mt-12 grid grid-cols-1 gap-4 border-t border-ivory/20 pt-6 sm:grid-cols-3 sm:gap-8">
             {siteConfig.trustMetrics.map((item) => (
-              <div key={item.value} className="min-w-0">
+              <div key={item.value.en} className="min-w-0">
                 <dt className="text-xs uppercase tracking-[0.16em] text-ivory/75">
                   {item.label[locale]}
                 </dt>
                 <dd className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-gold">
-                  {item.value}
+                  {item.value[locale]}
                 </dd>
               </div>
             ))}
@@ -102,13 +102,11 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               id="treatments-heading"
-              eyebrow={isHi ? "प्रमुख चिकित्साएं" : "Signature Treatments"}
-              title={
-                isHi ? "केरल की शास्त्रीय आयुर्वेदिक पद्धतियां" : "Classical Kerala & Ayurvedic Rituals"
-              }
+              eyebrow={isHi ? "हमारे प्रमुख उपचार" : "Signature Treatments"}
+              title={isHi ? "केरल के पारंपरिक आयुर्वेदिक उपचार" : "Classical Kerala & Ayurvedic Rituals"}
               subtitle={
                 isHi
-                  ? "आपकी प्रकृति के अनुरूप गुनगुने औषधीय तेलों से की जाने वाली शांतिपूर्ण चिकित्साएं।"
+                  ? "आपकी सेहत के हिसाब से गुनगुने औषधीय तेल से किए जाने वाले आरामदायक उपचार।"
                   : "Unhurried, Prakriti-aware therapies using warm small-batch herbal Tailam."
               }
             />
@@ -139,7 +137,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   imageKey="about-sanctuary"
                   alt={
                     isHi
-                      ? "आयुर्वेद भोपाल का शांत स्वागत और औषधालय कक्ष"
+                      ? "आयुर्वेद भोपाल का शांत स्वागत कक्ष"
                       : "Tranquil reception and herbal apothecary at Ayurveda Bhopal"
                   }
                   sizes="(max-width: 1024px) 100vw, 42vw"
@@ -148,7 +146,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
               </div>
               <p className="mt-3 text-xs uppercase tracking-[0.16em] text-gold-aa">
                 {isHi
-                  ? "प्लॉट 12, ज़ोन-II, एम.पी. नगर · प्रतिदिन खुला"
+                  ? "प्लॉट 12, ज़ोन-2, एम.पी. नगर · रोज़ाना खुला"
                   : "Plot 12, Zone-II, M.P. Nagar · Open 7 Days"}
               </p>
             </div>
@@ -156,10 +154,10 @@ export function HomePageContent({ locale }: { locale: Locale }) {
             <div className="min-w-0 lg:col-span-7">
               <SectionHeader
                 id="why-heading"
-                eyebrow={isHi ? "हमारी विशेषता" : "Why Ayurveda Bhopal"}
+                eyebrow={isHi ? "हमारी खासियत" : "Why Ayurveda Bhopal"}
                 title={
                   isHi
-                    ? "मॉल स्पा नहीं, एक शांत आयुर्वेदिक आश्रय"
+                    ? "यहाँ मिलता है शांत आयुर्वेदिक माहौल, जल्दबाज़ी वाला सैलून नहीं"
                     : "A quiet healing sanctuary, not a hurried salon"
                 }
               />
@@ -188,11 +186,11 @@ export function HomePageContent({ locale }: { locale: Locale }) {
         <Container>
           <SectionHeader
             id="process-heading"
-            eyebrow={isHi ? "आपकी यात्रा" : "What to Expect"}
-            title={isHi ? "आगमन से विश्राम तक चार शांत चरण" : "Four calm steps from arrival to rest"}
+            eyebrow={isHi ? "कैसा अनुभव रहेगा" : "What to Expect"}
+            title={isHi ? "आने से लेकर आराम तक चार आसान चरण" : "Four calm steps from arrival to rest"}
             subtitle={
               isHi
-                ? "हर सत्र बिना किसी जल्दबाज़ी के आपकी शारीरिक प्रकृति और सुविधा के अनुसार चलता है।"
+                ? "हर सत्र बिना किसी जल्दबाज़ी के आपकी सुविधा और ज़रूरत के अनुसार चलता है।"
                 : "Every appointment follows a calm, predictable rhythm designed around your comfort."
             }
           />
@@ -224,11 +222,11 @@ export function HomePageContent({ locale }: { locale: Locale }) {
             <SectionHeader
               id="packages-heading"
               light
-              eyebrow={isHi ? "क्यूरेटेड पैकेज" : "Packages & Memberships"}
-              title={isHi ? "गहन विश्राम और मासिक देखभाल योजनाएं" : "Curated Retreats & Monthly Care"}
+              eyebrow={isHi ? "पैकेज और मेंबरशिप" : "Packages & Memberships"}
+              title={isHi ? "गहरे आराम और मासिक देखभाल के पैकेज" : "Curated Retreats & Monthly Care"}
               subtitle={
                 isHi
-                  ? "नियमित दिनचर्या या विशेष अवसरों के लिए संयोजित आयुर्वेदिक पैकेज।"
+                  ? "नियमित सेहत देखभाल या खास अवसरों के लिए तैयार किए गए आयुर्वेदिक पैकेज।"
                   : "Thoughtfully combined therapies for deeper restoration and steady monthly wellbeing."
               }
             />
@@ -255,7 +253,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   <span>{pkg.duration[locale]}</span>
                   {pkg.featured && (
                     <span className="rounded-sm border border-gold-light/60 px-2 py-0.5 text-[11px] text-gold-light">
-                      {isHi ? "लोकप्रिय" : "Most Chosen"}
+                      {isHi ? "सबसे लोकप्रिय" : "Most Chosen"}
                     </span>
                   )}
                 </div>
@@ -289,7 +287,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                     external
                     className="w-full"
                   >
-                    {isHi ? "व्हाट्सएप पर बुक करें" : "Book via WhatsApp"}
+                    {isHi ? "WhatsApp पर बुक करें" : "Book via WhatsApp"}
                   </Button>
                 </div>
               </article>
@@ -304,11 +302,9 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               id="testimonials-heading"
-              eyebrow={isHi ? "अतिथि अनुभव" : "Guest Stories"}
+              eyebrow={isHi ? "मेहमानों के रिव्यू" : "Guest Stories"}
               title={
-                isHi
-                  ? "भोपाल के अतिथियों का विश्वास"
-                  : "Trusted across Bhopal for calm, authentic care"
+                isHi ? "भोपाल के मेहमानों का भरोसा" : "Trusted across Bhopal for calm, authentic care"
               }
             />
             <div className="inline-flex shrink-0 items-center gap-3 rounded-sm border border-gold/45 bg-ivory px-4 py-2.5">
@@ -317,7 +313,9 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <span className="text-sm font-medium text-forest">4.9 / 5 · Google (420+)</span>
+              <span className="text-sm font-medium text-forest">
+                {isHi ? "4.9 / 5 · Google (420+ रिव्यू)" : "4.9 / 5 · Google (420+)"}
+              </span>
             </div>
           </div>
 
@@ -337,10 +335,10 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                 </div>
                 <footer className="mt-5 flex items-center justify-between gap-2 border-t border-gold/25 pt-4 text-sm">
                   <div>
-                    <cite className="not-italic font-medium text-forest">{t.name}</cite>
+                    <cite className="not-italic font-medium text-forest">{t.name[locale]}</cite>
                     <span className="block text-xs text-muted">{t.area[locale]}</span>
                   </div>
-                  <span className="text-xs text-muted">{t.dateLabel}</span>
+                  <span className="text-xs text-muted">{t.dateLabel[locale]}</span>
                 </footer>
               </blockquote>
             ))}
@@ -354,10 +352,10 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               id="therapists-heading"
-              eyebrow={isHi ? "हमारा चिकित्सक दल" : "Our Practitioners"}
+              eyebrow={isHi ? "हमारी थेरेपिस्ट टीम" : "Our Practitioners"}
               title={
                 isHi
-                  ? "केरल-प्रशिक्षित वैद्य और अनुभवी चिकित्सक"
+                  ? "केरल से प्रशिक्षित वैद्य और अनुभवी थेरेपिस्ट"
                   : "Kerala-trained Vaidya & senior therapists"
               }
             />
@@ -365,7 +363,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
               href="/therapists/"
               className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-medium text-forest hover:text-terracotta-aa transition-colors"
             >
-              <span>{isHi ? "पूरा दल देखें" : "Meet the full team"}</span>
+              <span>{isHi ? "पूरी टीम देखें" : "Meet the full team"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -379,19 +377,21 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <ResponsiveImage
                     imageKey={person.imageKey}
-                    alt={`${person.name} — ${person.role[locale]}`}
+                    alt={`${isHi ? person.nameHi : person.name} — ${person.role[locale]}`}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="h-full w-full"
                   />
                 </div>
                 <div className="min-w-0 flex-1 p-5">
-                  <h3 className="font-display-md font-medium text-forest">{person.name}</h3>
+                  <h3 className="font-display-md font-medium text-forest">
+                    {isHi ? person.nameHi : person.name}
+                  </h3>
                   <p className="mt-1 text-xs font-medium text-terracotta-aa">
                     {person.role[locale]}
                   </p>
-                  <p className="mt-2 text-xs text-muted">{person.credentials}</p>
+                  <p className="mt-2 text-xs text-muted">{person.credentials[locale]}</p>
                   <p className="mt-1 text-xs text-muted">
-                    {person.experienceYears}+ {isHi ? "वर्ष अनुभव" : "yrs experience"} ·{" "}
+                    {person.experienceYears}+ {isHi ? "वर्ष का अनुभव" : "yrs experience"} ·{" "}
                     {person.lineage[locale]}
                   </p>
                 </div>
@@ -407,10 +407,10 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
               id="gallery-heading"
-              eyebrow={isHi ? "परिसर की झलक" : "Inside the Sanctuary"}
+              eyebrow={isHi ? "स्पा की झलक" : "Inside the Sanctuary"}
               title={
                 isHi
-                  ? "टीकवुड कक्ष, कांस्य पात्र और हर्बल औषधालय"
+                  ? "सागौन के कमरे, तांबे के बर्तन और शांत कोने"
                   : "Teakwood suites, copper vessels & calm corners"
               }
             />
@@ -435,17 +435,17 @@ export function HomePageContent({ locale }: { locale: Locale }) {
             <div className="min-w-0 lg:col-span-4">
               <SectionHeader
                 id="faq-heading"
-                eyebrow={isHi ? "सामान्य प्रश्न" : "Questions & Etiquette"}
-                title={isHi ? "सत्र से पहले जानने योग्य बातें" : "Preparing for your session"}
+                eyebrow={isHi ? "सवाल-जवाब" : "Questions & Etiquette"}
+                title={isHi ? "आने से पहले जरूरी बातें" : "Preparing for your session"}
                 subtitle={
                   isHi
-                    ? "बुकिंग, पार्किंग, स्वच्छता और आयुर्वेदिक सावधानियों से जुड़े उत्तर।"
+                    ? "बुकिंग, पार्किंग, साफ-सफाई और मालिश से जुड़े आम सवालों के जवाब।"
                     : "Everything first-time guests in Bhopal ask before arriving."
                 }
               />
               <div className="mt-6">
                 <Button variant="outline" href="/faq/">
-                  {isHi ? "सभी प्रश्न पढ़ें" : "Read all FAQs"}
+                  {isHi ? "सभी सवाल पढ़ें" : "Read all FAQs"}
                 </Button>
               </div>
             </div>
@@ -464,15 +464,15 @@ export function HomePageContent({ locale }: { locale: Locale }) {
               <SectionHeader
                 id="visit-heading"
                 light
-                eyebrow={isHi ? "अपॉइंटमेंट एवं पता" : "Visit & Book"}
+                eyebrow={isHi ? "पता और बुकिंग" : "Visit & Book"}
                 title={
                   isHi
-                    ? "आज ही अपने विश्राम का समय आरक्षित करें"
+                    ? "एम.पी. नगर में आज ही अपना स्लॉट बुक करें"
                     : "Reserve your quiet hour in M.P. Nagar"
                 }
                 subtitle={
                   isHi
-                    ? "त्वरित पुष्टि के लिए व्हाट्सएप करें या सीधे कॉल करें।"
+                    ? "तुरंत समय जानने के लिए WhatsApp करें या हमारे रिसेप्शन पर कॉल करें।"
                     : "Message us on WhatsApp for instant slot availability, or call our front desk."
                 }
               />
@@ -491,7 +491,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button variant="terracotta" href={heroWhatsapp} external>
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>{isHi ? "व्हाट्सएप पर बुक करें" : "Book on WhatsApp"}</span>
+                  <span>{isHi ? "WhatsApp पर बुक करें" : "Book on WhatsApp"}</span>
                 </Button>
                 <Button variant="outlineLight" href={`${prefix}/contact/`}>
                   {isHi ? "बुकिंग फॉर्म खोलें" : "Open Booking Form"}

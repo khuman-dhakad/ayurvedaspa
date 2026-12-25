@@ -12,15 +12,15 @@ export function ServicesPageContent({ locale }: { locale: Locale }) {
     <SiteShell locale={locale} currentPath={`${prefix}/services/`}>
       <Section tone="forest" className="py-14 sm:py-20">
         <Container>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
-            {isHi ? "संपूर्ण चिकित्सा सूची" : "Complete Therapy Menu"}
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-light">
+            {isHi ? "सभी आयुर्वेदिक सेवाएं" : "Complete Therapy Menu"}
           </p>
           <h1 className="mt-3 max-w-3xl font-display-xl font-medium text-ivory">
-            {isHi ? "केरल आयुर्वेद एवं पंचकर्म सेवाएं" : "Ayurvedic Therapies & Rituals"}
+            {isHi ? "केरल आयुर्वेद और पंचकर्म उपचार" : "Ayurvedic Therapies & Rituals"}
           </h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-ivory/85">
             {isHi
-              ? "अभ्यंग, शिरोधारा, पंचकर्म और कपल रिट्रीट—भोपाल में पारंपरिक समग्र देखभाल।"
+              ? "भोपाल के एम.पी. नगर में अभ्यंग, शिरोधारा, पंचकर्म और कपल रिट्रीट पैकेज की पूरी सूची।"
               : "From classical Abhyanga and Brahmi Shirodhara to multi-day Panchakarma programs in M.P. Nagar, Bhopal."}
           </p>
         </Container>

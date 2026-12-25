@@ -32,7 +32,7 @@ export function MobileActionBar({ locale }: { locale: Locale }) {
           className="flex min-h-[52px] flex-col items-center justify-center gap-0.5 bg-terracotta-aa px-2 py-2 text-xs font-medium text-ivory hover:bg-terracotta"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          <span>{locale === "hi" ? "व्हाट्सएप" : "WhatsApp"}</span>
+          <span>{locale === "hi" ? "WhatsApp" : "WhatsApp"}</span>
         </a>
         <Link
           href={locale === "hi" ? "/hi/contact/" : "/contact/"}

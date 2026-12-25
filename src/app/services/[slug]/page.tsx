@@ -81,7 +81,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <span>All Therapies</span>
           </Link>
           <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-gold">
-            {service.sanskritSubtitle}
+            {service.sanskritSubtitle.en}
           </p>
           <h1 className="mt-2 max-w-3xl font-display-xl font-medium text-ivory">
             {service.name.en}

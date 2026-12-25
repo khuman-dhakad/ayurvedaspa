@@ -51,7 +51,7 @@ export function Footer({ locale }: { locale: Locale }) {
           {/* Therapies */}
           <div className="min-w-0">
             <h2 className="font-heading text-lg font-medium text-gold">
-              {isHi ? "प्रमुख चिकित्साएं" : "Signature Therapies"}
+              {isHi ? "हमारे प्रमुख उपचार" : "Signature Therapies"}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
               {siteConfig.services.slice(0, 6).map((service) => (
@@ -70,7 +70,7 @@ export function Footer({ locale }: { locale: Locale }) {
           {/* Sanctuary */}
           <div className="min-w-0">
             <h2 className="font-heading text-lg font-medium text-gold">
-              {isHi ? "केंद्र एवं जानकारी" : "Sanctuary"}
+              {isHi ? "केंद्र और जानकारी" : "Sanctuary"}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
               <li>
@@ -80,12 +80,12 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link href={`${prefix}/packages/`} className="hover:text-gold">
-                  {isHi ? "पैकेज एवं सदस्यता" : "Packages & Memberships"}
+                  {isHi ? "पैकेज और मेंबरशिप" : "Packages & Memberships"}
                 </Link>
               </li>
               <li>
                 <Link href="/therapists/" className="hover:text-gold">
-                  {isHi ? "चिकित्सक दल" : "Our Therapists"}
+                  {isHi ? "थेरेपिस्ट टीम" : "Our Therapists"}
                 </Link>
               </li>
               <li>
@@ -95,7 +95,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link href="/testimonials/" className="hover:text-gold">
-                  {isHi ? "अतिथि अनुभव" : "Testimonials"}
+                  {isHi ? "मेहमानों के रिव्यू" : "Testimonials"}
                 </Link>
               </li>
               <li>
@@ -105,7 +105,7 @@ export function Footer({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link href="/faq/" className="hover:text-gold">
-                  {isHi ? "सामान्य प्रश्न" : "FAQ"}
+                  {isHi ? "सवाल-जवाब" : "FAQ"}
                 </Link>
               </li>
             </ul>
@@ -124,7 +124,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="hover:text-gold"
                 >
-                  Google Business Profile
+                  {isHi ? "Google बिजनेस प्रोफाइल" : "Google Business Profile"}
                 </a>
               </li>
               <li>
@@ -134,7 +134,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="hover:text-gold"
                 >
-                  Instagram
+                  {isHi ? "इंस्टाग्राम" : "Instagram"}
                 </a>
               </li>
               <li>
@@ -144,7 +144,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="hover:text-gold"
                 >
-                  Facebook
+                  {isHi ? "फेसबुक" : "Facebook"}
                 </a>
               </li>
               <li>
@@ -154,16 +154,16 @@ export function Footer({ locale }: { locale: Locale }) {
                   rel="noopener noreferrer"
                   className="hover:text-gold"
                 >
-                  YouTube
+                  {isHi ? "यूट्यूब" : "YouTube"}
                 </a>
               </li>
             </ul>
             <div className="mt-6 flex flex-wrap gap-4 border-t border-ivory/15 pt-4 text-xs text-ivory/70">
               <Link href="/privacy-policy/" className="hover:text-gold">
-                {isHi ? "गोपनीयता नीति" : "Privacy Policy"}
+                {isHi ? "प्राइवेसी पॉलिसी" : "Privacy Policy"}
               </Link>
               <Link href="/terms/" className="hover:text-gold">
-                {isHi ? "नियम एवं शर्तें" : "Terms"}
+                {isHi ? "नियम और शर्तें" : "Terms"}
               </Link>
             </div>
           </div>
@@ -172,8 +172,10 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="mt-10 border-t border-ivory/15 pt-6 text-xs leading-relaxed text-ivory/70 space-y-2">
           <p>{siteConfig.disclaimer[locale]}</p>
           <p>
-            © {new Date().getFullYear()} {siteConfig.brand.name}, M.P. Nagar, Bhopal.{" "}
-            {isHi ? "सर्वाधिकार सुरक्षित।" : "All rights reserved."}
+            © {new Date().getFullYear()}{" "}
+            {isHi
+              ? "आयुर्वेद, एम.पी. नगर, भोपाल। सर्वाधिकार सुरक्षित।"
+              : `${siteConfig.brand.name}, M.P. Nagar, Bhopal. All rights reserved.`}
           </p>
         </div>
       </Container>

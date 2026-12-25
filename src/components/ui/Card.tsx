@@ -21,7 +21,7 @@ export function ServiceCard({ service, locale }: { service: ServiceItem; locale:
       </Link>
       <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-aa">
-          {service.sanskritSubtitle}
+          {service.sanskritSubtitle[locale]}
         </p>
         <h3 className="mt-1.5 font-display-md font-medium text-forest">
           <Link href={href} className="hover:text-terracotta-aa transition-colors">

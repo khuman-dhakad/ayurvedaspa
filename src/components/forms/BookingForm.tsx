@@ -7,12 +7,21 @@ import { type BookingFormErrors, bookingSchema, buildBookingWhatsAppLink } from 
 import { Button } from "@/components/ui/Button";
 
 const TIME_SLOTS = [
-  "10:00 AM – 11:30 AM",
-  "12:00 PM – 2:00 PM",
-  "3:00 PM – 5:00 PM",
-  "5:30 PM – 7:30 PM",
-  "7:30 PM – 9:00 PM",
+  { en: "10:00 AM – 11:30 AM", hi: "सुबह 10:00 – 11:30" },
+  { en: "12:00 PM – 2:00 PM", hi: "दोपहर 12:00 – 2:00" },
+  { en: "3:00 PM – 5:00 PM", hi: "दोपहर 3:00 – शाम 5:00" },
+  { en: "5:30 PM – 7:30 PM", hi: "शाम 5:30 – 7:30" },
+  { en: "7:30 PM – 9:00 PM", hi: "शाम 7:30 – 9:00" },
 ];
+
+const HI_ERROR_MAP: Partial<Record<keyof BookingFormErrors, string>> = {
+  name: "कृपया अपना पूरा नाम लिखें (कम से कम 2 अक्षर)।",
+  phone: "कृपया सही 10 अंकों का फोन या WhatsApp नंबर लिखें।",
+  service: "कृपया कोई एक उपचार या पैकेज चुनें।",
+  preferredDate: "कृपया अपनी पसंदीदा तारीख चुनें।",
+  preferredTime: "कृपया पसंदीदा समय चुनें।",
+  consent: "आगे बढ़ने के लिए कृपया प्राइवेसी सहमति पर टिक करें।",
+};
 
 export function BookingForm({ locale }: { locale: Locale }) {
   const isHi = locale === "hi";
@@ -23,7 +32,9 @@ export function BookingForm({ locale }: { locale: Locale }) {
   const [phone, setPhone] = useState("");
   const [service, setService] = useState(siteConfig.services[0]?.name[locale] ?? "Abhyanga");
   const [preferredDate, setPreferredDate] = useState("");
-  const [preferredTime, setPreferredTime] = useState(TIME_SLOTS[0] ?? "10:00 AM – 11:30 AM");
+  const [preferredTime, setPreferredTime] = useState(
+    TIME_SLOTS[0]?.[locale] ?? "10:00 AM – 11:30 AM"
+  );
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
@@ -65,7 +76,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
       for (const issue of parsed.error.issues) {
         const key = issue.path[0] as keyof BookingFormErrors;
         if (key && !nextErrors[key]) {
-          nextErrors[key] = issue.message;
+          nextErrors[key] = (isHi ? HI_ERROR_MAP[key] : undefined) ?? issue.message;
         }
       }
       setErrors(nextErrors);
@@ -106,13 +117,13 @@ export function BookingForm({ locale }: { locale: Locale }) {
         if (!res.ok) throw new Error("Form endpoint error");
         setSubmitMessage(
           isHi
-            ? "आपका अनुरोध सफलतापूर्वक भेज दिया गया है। त्वरित पुष्टि के लिए नीचे दिए व्हाट्सएप बटन पर क्लिक करें।"
+            ? "आपका अनुरोध सफलतापूर्वक भेज दिया गया है। तुरंत पुष्टि के लिए नीचे दिए WhatsApp बटन पर क्लिक करें।"
             : "Your booking request has been sent. For instant slot confirmation, tap WhatsApp below."
         );
       } catch {
         setSubmitMessage(
           isHi
-            ? "सीधे व्हाट्सएप द्वारा अपना स्लॉट कन्फर्म करें।"
+            ? "सीधे WhatsApp द्वारा अपना स्लॉट कन्फर्म करें।"
             : "Please confirm your slot directly via WhatsApp below."
         );
       } finally {
@@ -121,7 +132,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
     } else {
       setSubmitMessage(
         isHi
-          ? "आपका बुकिंग संदेश तैयार है। व्हाट्सएप खोलने के लिए नीचे क्लिक करें।"
+          ? "आपका बुकिंग संदेश तैयार है। WhatsApp खोलने के लिए नीचे क्लिक करें।"
           : "Your booking details are ready. Tap the WhatsApp button below to send directly to our M.P. Nagar desk."
       );
     }
@@ -174,7 +185,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
 
         <div className="min-w-0">
           <label htmlFor="booking-phone" className="block text-sm font-medium text-forest">
-            {isHi ? "फ़ोन / व्हाट्सएप नंबर *" : "Phone / WhatsApp Number *"}
+            {isHi ? "फ़ोन / WhatsApp नंबर *" : "Phone / WhatsApp Number *"}
           </label>
           <input
             id="booking-phone"
@@ -255,8 +266,8 @@ export function BookingForm({ locale }: { locale: Locale }) {
             className="mt-1.5 min-h-[48px] w-full rounded-sm border border-gold/50 bg-ivory px-3.5 py-2.5 text-base text-charcoal focus:border-forest focus:outline-2 focus:outline-gold"
           >
             {TIME_SLOTS.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
+              <option key={slot.en} value={slot[locale]}>
+                {slot[locale]}
               </option>
             ))}
           </select>
@@ -275,7 +286,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
           onChange={(e) => setNotes(e.target.value)}
           placeholder={
             isHi
-              ? "जैसे: महिला/पुरुष चिकित्सक प्राथमिकता, पीठ में जकड़न..."
+              ? "जैसे: महिला या पुरुष थेरेपिस्ट की पसंद, कमर या गर्दन में जकड़न..."
               : "e.g. Male/female therapist preference, neck stiffness, first visit..."
           }
           className="mt-1.5 w-full rounded-sm border border-gold/50 bg-ivory px-3.5 py-2.5 text-base text-charcoal focus:border-forest focus:outline-2 focus:outline-gold"
@@ -295,7 +306,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
           />
           <span>
             {isHi
-              ? "मैं अपॉइंटमेंट समन्वय के लिए अपने संपर्क विवरण के उपयोग की सहमति देता/देती हूँ (भारत DPDP अधिनियम एवं गोपनीयता नीति के अनुसार)।"
+              ? "मैं अपॉइंटमेंट बुक करने के लिए अपने फोन और नाम के उपयोग की सहमति देता/देती हूँ (भारत DPDP कानून और हमारी प्राइवेसी पॉलिसी के अनुसार)।"
               : "I consent to Ayurveda Bhopal using my contact details solely to coordinate this appointment in accordance with India's DPDP Act and our Privacy Policy."}
           </span>
         </label>
@@ -336,7 +347,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
               className="w-full sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>{isHi ? "व्हाट्सएप पर भेजें" : "Send Booking on WhatsApp"}</span>
+              <span>{isHi ? "WhatsApp पर भेजें" : "Send Booking on WhatsApp"}</span>
             </Button>
           )}
         </div>
@@ -348,10 +359,10 @@ export function BookingForm({ locale }: { locale: Locale }) {
           <span>
             {submitting
               ? isHi
-                ? "भेजा जा रहा है..."
+                ? "तैयार हो रहा है..."
                 : "Preparing..."
               : isHi
-                ? "व्हाट्सएप बुकिंग तैयार करें"
+                ? "WhatsApp बुकिंग तैयार करें"
                 : "Prepare WhatsApp Booking"}
           </span>
         </Button>

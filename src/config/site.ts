@@ -11,7 +11,7 @@ export interface ServiceItem {
   featured: boolean;
   category: "therapy" | "detox" | "ritual" | "package";
   name: LocalizedText;
-  sanskritSubtitle: string;
+  sanskritSubtitle: LocalizedText;
   shortDescription: LocalizedText;
   description: LocalizedText;
   duration: LocalizedText;
@@ -37,8 +37,9 @@ export interface PackageItem {
 export interface TherapistItem {
   id: string;
   name: string;
+  nameHi: string;
   role: LocalizedText;
-  credentials: string;
+  credentials: LocalizedText;
   experienceYears: number;
   lineage: LocalizedText;
   specialties: { en: string[]; hi: string[] };
@@ -47,12 +48,12 @@ export interface TherapistItem {
 
 export interface TestimonialItem {
   id: string;
-  name: string;
+  name: LocalizedText;
   area: LocalizedText;
   rating: number;
   service: LocalizedText;
   quote: LocalizedText;
-  dateLabel: string;
+  dateLabel: LocalizedText;
 }
 
 export interface GalleryItem {
@@ -76,18 +77,18 @@ export const siteConfig = {
     nameHi: "आयुर्वेद",
     tagline: {
       en: "Healing rooted in tradition",
-      hi: "परंपरा में निहित समग्र उपचार",
+      hi: "परंपरा में रचा-बसा संपूर्ण उपचार",
     },
     subBrand: {
       en: "Authentic Kerala Ayurveda & Panchakarma Sanctuary",
-      hi: "प्रामाणिक केरल आयुर्वेद एवं पंचकर्म केंद्र",
+      hi: "भोपाल में प्रामाणिक केरल आयुर्वेद और पंचकर्म स्पा",
     },
     foundedYear: 2016,
   },
   contact: {
     address: {
       en: "Plot 12, Zone-II, M.P. Nagar, Bhopal, Madhya Pradesh 462011",
-      hi: "प्लॉट 12, ज़ोन-II, एम.पी. नगर, भोपाल, मध्य प्रदेश 462011",
+      hi: "प्लॉट 12, ज़ोन-2, एम.पी. नगर, भोपाल, मध्य प्रदेश 462011",
     },
     streetAddress: "Plot 12, Zone-II, M.P. Nagar",
     locality: "Bhopal",
@@ -104,7 +105,7 @@ export const siteConfig = {
     email: "hello@ayurveda-demo.in",
     hours: {
       en: "Mon–Sun: 10:00 AM – 9:00 PM",
-      hi: "सोम–रवि: सुबह 10:00 – रात 9:00 बजे",
+      hi: "सोमवार–रविवार: सुबह 10:00 – रात 9:00 बजे",
     },
     hoursShort: "10:00 AM – 9:00 PM",
     googleMapsEmbedUrl: "https://maps.google.com/maps?q=23.2313,77.4326&z=16&output=embed",
@@ -119,87 +120,87 @@ export const siteConfig = {
   },
   trustMetrics: [
     {
-      value: "4.9 ★",
-      label: { en: "Google Rating (420+ Reviews)", hi: "गूगल रेटिंग (420+ समीक्षाएं)" },
+      value: { en: "4.9 ★", hi: "4.9 ★" },
+      label: { en: "Google Rating (420+ Reviews)", hi: "Google रेटिंग (420+ रिव्यू)" },
     },
     {
-      value: "9+ Yrs",
-      label: { en: "Serving Bhopal Since 2016", hi: "2016 से भोपाल में सेवारत" },
+      value: { en: "10+ Yrs", hi: "10+ वर्ष" },
+      label: { en: "Serving Bhopal Since 2016", hi: "2016 से भोपाल में सेवा" },
     },
     {
-      value: "18,000+",
-      label: { en: "Traditional Therapies Completed", hi: "संपन्न पारंपरिक चिकित्साएं" },
+      value: { en: "18,000+", hi: "18,000+" },
+      label: { en: "Traditional Therapies Completed", hi: "उपचार सत्र पूरे" },
     },
   ],
   disclaimer: {
     en: "Ayurveda wellness therapies are traditional holistic practices intended to support relaxation, balance, and general wellbeing. They are not a substitute for professional medical diagnosis or treatment.",
-    hi: "आयुर्वेदिक वेलनेस थेरेपी पारंपरिक समग्र पद्धतियां हैं, जिनका उद्देश्य विश्राम, संतुलन और सामान्य स्वास्थ्य को सहयोग देना है। यह पेशेवर चिकित्सा सलाह या उपचार का विकल्प नहीं है।",
+    hi: "ये उपचार पारंपरिक तरीके हैं, जिनका उद्देश्य शरीर को आराम और सेहत में सहयोग देना है। ये किसी डॉक्टर की सलाह या मेडिकल इलाज का विकल्प नहीं हैं।",
   },
   whyChooseUs: [
     {
       id: "certified",
-      title: { en: "Certified Vaidya & Therapists", hi: "प्रमाणित वैद्य एवं चिकित्सक" },
+      title: { en: "Certified Vaidya & Therapists", hi: "प्रमाणित वैद्य और अनुभवी थेरेपिस्ट" },
       description: {
         en: "Every session begins with a brief Prakriti check overseen by trained Ayurvedic practitioners, ensuring oils and pressure suit your constitution.",
-        hi: "प्रत्येक सत्र से पहले प्रशिक्षित आयुर्वेद विशेषज्ञ द्वारा प्रकृति की जांच की जाती है, ताकि तेल और दबाव आपके शरीर के अनुकूल रहें।",
+        hi: "हर सत्र से पहले हमारे प्रशिक्षित वैद्य आपकी सेहत और शरीर की ज़रूरत को समझते हैं, ताकि तेल और मालिश का दबाव बिल्कुल सही रहे।",
       },
     },
     {
       id: "kerala",
-      title: { en: "Kerala-Trained Lineage", hi: "केरल-प्रशिक्षित परंपरा" },
+      title: { en: "Kerala-Trained Lineage", hi: "केरल से प्रशिक्षित टीम" },
       description: {
         en: "Our therapists are trained in classical Kottakkal and Thrissur techniques—rhythmic synchronized strokes, warm marma focus, and unhurried care.",
-        hi: "हमारे चिकित्सक कोट्टक्कल और त्रिशूर की शास्त्रीय पद्धतियों में प्रशिक्षित हैं—लयबद्ध स्पर्श और धैर्यपूर्ण देखभाल।",
+        hi: "हमारे थेरेपिस्ट कोट्टक्कल और त्रिशूर के पारंपरिक तरीकों में प्रशिक्षित हैं—सधी हुई मालिश, आरामदायक स्पर्श और बिना जल्दबाज़ी की देखभाल।",
       },
     },
     {
       id: "oils",
-      title: { en: "Small-Batch Herbal Tailam", hi: "शुद्ध जड़ी-बूटी युक्त तैलम" },
+      title: { en: "Small-Batch Herbal Tailam", hi: "शुद्ध जड़ी-बूटियों वाला गुनगुना तेल" },
       description: {
         en: "We use classical cold-pressed sesame and coconut oils infused with Bala, Ashwagandha, Brahmi, and Dashamoola—free from synthetic fragrance or mineral oil.",
-        hi: "हम बला, अश्वगंधा, ब्राह्मी और दशमूल से सिद्ध शुद्ध तिल व नारियल तेल का उपयोग करते हैं—कृत्रिम सुगंध से पूर्णतः मुक्त।",
+        hi: "हम बला, अश्वगंधा, ब्राह्मी और दशमूल से तैयार शुद्ध तिल और नारियल के तेल का उपयोग करते हैं—बिना किसी बनावटी खुशबू या केमिकल के।",
       },
     },
     {
       id: "hygiene",
-      title: { en: "Sanctuary-Grade Hygiene", hi: "उच्च स्तरीय स्वच्छता" },
+      title: { en: "Sanctuary-Grade Hygiene", hi: "पूरी साफ-सफाई और निजी कमरे" },
       description: {
         en: "Freshly laundered organic cotton linens, sanitized teakwood dronis, single-use herbal poultices, and private shower suites in every room.",
-        hi: "प्रत्येक कक्ष में स्वच्छ सूती वस्त्र, सैनिटाइज़्ड टीकवुड द्रोणी, एकल-उपयोग हर्बल पोटली और निजी स्नानघर की व्यवस्था है।",
+        hi: "हर कमरे में धुले हुए सूती कपड़े, साफ की हुई लकड़ी की टेबल, नई हर्बल पोटली और निजी बाथरूम की सुविधा मिलती है।",
       },
     },
   ],
   processSteps: [
     {
       step: "01",
-      title: { en: "Warm Welcome & Prakriti Check", hi: "सौम्य स्वागत और प्रकृति परीक्षण" },
+      title: { en: "Warm Welcome & Prakriti Check", hi: "स्वागत और सेहत की जांच" },
       description: {
         en: "Arrive 10 minutes early for warm tulsi-ginger water and a brief 5-minute consultation to note stress areas, sleep, and Dosha balance.",
-        hi: "सत्र से 10 मिनट पहले पधारें; तुलसी-अदरक जल के साथ 5 मिनट की संक्षिप्त चर्चा में आपकी शारीरिक प्रकृति समझी जाती है।",
+        hi: "सत्र से 10 मिनट पहले आएं। तुलसी-अदरक के गुनगुने पानी के साथ 5 मिनट की बातचीत में आपकी थकान, नींद और शरीर की ज़रूरत समझी जाती है।",
       },
     },
     {
       step: "02",
-      title: { en: "Warm Medicated Oil Selection", hi: "गुनगुने औषधीय तेल का चयन" },
+      title: { en: "Warm Medicated Oil Selection", hi: "गुनगुने औषधीय तेल का चुनाव" },
       description: {
         en: "Your therapist warms the chosen Tailam in a brass vessel to body-soothing temperature tailored for Vata, Pitta, or Kapha.",
-        hi: "वात, पित्त या कफ के अनुसार उपयुक्त तैलम को पीतल के पात्र में सुखद तापमान तक गुनगुना किया जाता है।",
+        hi: "आपके शरीर के हिसाब से चुने गए तेल को पीतल के बर्तन में शरीर के लिए आरामदायक तापमान तक गुनगुना किया जाता है।",
       },
     },
     {
       step: "03",
-      title: { en: "Unhurried Classical Therapy", hi: "शास्त्रीय लयबद्ध चिकित्सा" },
+      title: { en: "Unhurried Classical Therapy", hi: "आरामदायक पारंपरिक उपचार" },
       description: {
         en: "Rhythmic strokes along energy channels on a carved teakwood droni, followed by gentle herbal steam (Swedana) to aid absorption.",
-        hi: "टीकवुड द्रोणी पर लयबद्ध मालिश और उसके बाद हल्का हर्बल वाष्प (स्वेदन), जिससे औषधीय गुण गहराई तक समाहित हों।",
+        hi: "सागौन की लकड़ी की टेबल पर आरामदायक मालिश की जाती है, और फिर हल्की हर्बल भाप दी जाती है ताकि तेल शरीर में अच्छे से समा जाए।",
       },
     },
     {
       step: "04",
-      title: { en: "Herbal Kashayam & Rest", hi: "हर्बल काढ़ा और विश्राम" },
+      title: { en: "Herbal Kashayam & Rest", hi: "हर्बल चाय और विश्राम" },
       description: {
         en: "Conclude in our quiet courtyard lounge with warm spiced herbal tea and simple aftercare guidance for hydration and rest.",
-        hi: "चिकित्सा के उपरांत शांत लाउंज में गुनगुने हर्बल काढ़े और सहज दिनचर्या के सुझावों के साथ विश्राम करें।",
+        hi: "उपचार के बाद हमारे शांत लाउंज में गुनगुनी हर्बल चाय पिएं और आराम करें। घर के लिए भी आसान सुझाव दिए जाते हैं।",
       },
     },
   ],
@@ -211,16 +212,19 @@ export const siteConfig = {
       category: "therapy",
       name: {
         en: "Abhyanga Full-Body Oil Massage",
-        hi: "अभ्यंग पूर्ण-शरीर तैल मालिश",
+        hi: "अभ्यंग (पूरे शरीर की तेल मालिश)",
       },
-      sanskritSubtitle: "Snehana · Warm Herbal Oil Ritual",
+      sanskritSubtitle: {
+        en: "Snehana · Warm Herbal Oil Ritual",
+        hi: "गुनगुने औषधीय तेल से मालिश",
+      },
       shortDescription: {
         en: "Warm herb-infused sesame oil poured in rhythmic strokes to ease muscular fatigue, calm Vata, and support restful sleep.",
-        hi: "गुनगुने औषधीय तिल के तेल से लयबद्ध मालिश जो थकान कम करने, वात संतुलित करने और गहरी नींद में सहायक है।",
+        hi: "गुनगुने औषधीय तिल के तेल से पूरे शरीर की मालिश, जो थकान कम करने, जकड़न घटाने और अच्छी नींद में मदद करती है।",
       },
       description: {
         en: "Abhyanga is Ayurveda's foundational restorative ritual. Using generous amounts of warm, dosha-specific Tailam, our therapists work in long, flowing strokes from crown to toe, nourishing skin tissues and encouraging deep physical and mental stillness.",
-        hi: "अभ्यंग आयुर्वेद की आधारभूत पुनर्जीवन पद्धति है। शरीर की प्रकृति के अनुसार गुनगुने औषधीय तेल से सिर से पैर तक प्रवाहमय मालिश की जाती है, जो मांसपेशियों के तनाव को शांत करती है।",
+        hi: "अभ्यंग आयुर्वेद का सबसे प्रमुख आरामदायक उपचार है। शरीर की ज़रूरत के हिसाब से गुनगुने तेल से सिर से पैर तक धीमी और सधी हुई मालिश की जाती है, जिससे मांसपेशियों को राहत और मन को शांति मिलती है।",
       },
       duration: { en: "60 / 90 mins", hi: "60 / 90 मिनट" },
       priceInr: 2200,
@@ -233,10 +237,10 @@ export const siteConfig = {
           "Deeply nourishes dry or travel-weary skin",
         ],
         hi: [
-          "रक्त संचार और जोड़ों की सहज गतिशीलता में सहायक",
-          "शारीरिक जकड़न और दैनिक थकान को कम करने में पारंपरिक रूप से उपयोगी",
-          "तंत्रिका तंत्र को शांत कर गहरी नींद में मददगार",
-          "त्वचा को प्राकृतिक नमी और पोषण प्रदान करता है",
+          "रक्त प्रवाह और जोड़ों की लचक बेहतर बनाने में सहायक",
+          "रोज़मर्रा की थकान और जकड़न को कम करने में पारंपरिक रूप से उपयोग",
+          "मन को शांत कर गहरी नींद लाने में मददगार",
+          "रूखी और थकी त्वचा को प्राकृतिक नमी और पोषण देता है",
         ],
       },
       whatToExpect: {
@@ -247,15 +251,15 @@ export const siteConfig = {
           "Warm shower with herbal bath powder (Snana Churna)",
         ],
         hi: [
-          "संक्षिप्त दोष परीक्षण और तैल चयन (धन्वंतरम या क्षीरबला)",
-          "50 या 80 मिनट की पूर्ण-शरीर गुनगुनी तैल मालिश",
-          "10 मिनट का सौम्य हर्बल वाष्प स्नान (स्वेदन)",
-          "हर्बल स्नान चूर्ण के साथ गुनगुना स्नान",
+          "छोटी सी जांच और आपके शरीर के अनुसार तेल का चुनाव",
+          "50 या 80 मिनट तक गुनगुने तेल से पूरे शरीर की मालिश",
+          "10 मिनट की हल्की हर्बल भाप",
+          "हर्बल उबटन पाउडर के साथ गुनगुने पानी से स्नान",
         ],
       },
       suitableFor: {
         en: "Ideal for working professionals, frequent travellers, and anyone experiencing muscular tension or restless sleep.",
-        hi: "कामकाजी पेशेवरों, यात्रियों और शारीरिक थकान या अनियमित नींद से जूझ रहे लोगों के लिए उपयुक्त।",
+        hi: "ऑफिस जाने वालों, लगातार यात्रा करने वालों और शारीरिक थकान या कम नींद से परेशान लोगों के लिए बहुत अच्छा है।",
       },
     },
     {
@@ -265,16 +269,19 @@ export const siteConfig = {
       category: "therapy",
       name: {
         en: "Shirodhara Mind-Calming Ritual",
-        hi: "शिरोधारा मानसिक शांति चिकित्सा",
+        hi: "शिरोधारा (मन को शांत करने वाला उपचार)",
       },
-      sanskritSubtitle: "Shiro · Continuous Warm Oil Stream",
+      sanskritSubtitle: {
+        en: "Shiro · Continuous Warm Oil Stream",
+        hi: "माथे पर गुनगुने तेल की निरंतर धारा",
+      },
       shortDescription: {
         en: "A steady, meditative stream of warm Brahmi-infused oil over the forehead to quiet mental chatter and invite deep stillness.",
-        hi: "माथे पर गुनगुने ब्राह्मी तेल की निरंतर धारा, जो मानसिक तनाव कम कर गहरी शांति प्रदान करती है।",
+        hi: "माथे पर गुनगुने ब्राह्मी तेल की धीमी और लगातार धारा, जो मानसिक तनाव कम करने और गहरे आराम में सहायक है।",
       },
       description: {
         en: "Recline on a carved teakwood droni as warm Brahmi and Chandanadi oil flows in a slow, pendulum rhythm across the third-eye center. Paired with a soothing scalp and shoulder release, Shirodhara is one of Kerala's most cherished rituals for mental fatigue.",
-        hi: "टीकवुड द्रोणी पर लेटकर आज्ञा चक्र पर गुनगुने ब्राह्मी व चंदनादि तेल की धीमी धारा का अनुभव करें। सिर और कंधों की सौम्य मालिश के साथ यह मानसिक थकान दूर करने में सहायक है।",
+        hi: "सागौन की टेबल पर आराम से लेटकर माथे के बीच गुनगुने ब्राह्मी और चंदन तेल की धीमी धारा का अनुभव करें। सिर और कंधों की हल्की मालिश के साथ यह दिमागी थकान दूर करने का केरल का लोकप्रिय उपचार है।",
       },
       duration: { en: "45 / 60 mins", hi: "45 / 60 मिनट" },
       priceInr: 2800,
@@ -286,9 +293,9 @@ export const siteConfig = {
           "Nourishes scalp roots and eases temple & neck tension",
         ],
         hi: [
-          "मानसिक अशांति और अत्यधिक कार्य-तनाव को शांत करने में उपयोगी",
-          "गहरी नींद और भावनात्मक संतुलन में सहायक",
-          "सिर की त्वचा को पोषण और गर्दन के तनाव से राहत",
+          "मानसिक बेचैनी और काम के दबाव को शांत करने में पारंपरिक रूप से उपयोग",
+          "अच्छी नींद और मानसिक संतुलन में सहायक",
+          "सिर की त्वचा को पोषण और गर्दन के खिंचाव में आराम",
         ],
       },
       whatToExpect: {
@@ -298,14 +305,14 @@ export const siteConfig = {
           "Quiet rest period with warm herbal compress over the eyes",
         ],
         hi: [
-          "15 मिनट की गर्दन, कंधे और सिर की तैयारी मालिश",
-          "30–40 मिनट की निरंतर लयबद्ध शिरोधारा",
-          "आंखों पर गुनगुनी हर्बल पट्टी के साथ शांत विश्राम",
+          "15 मिनट की गर्दन, कंधे और सिर की आरामदायक मालिश",
+          "30 से 40 मिनट तक माथे पर लगातार गुनगुने तेल की धारा",
+          "आंखों पर गुनगुनी हर्बल पट्टी के साथ शांत आराम",
         ],
       },
       suitableFor: {
         en: "Ideal for high-screen-time professionals, students, and guests seeking deep mental quiet.",
-        hi: "अधिक स्क्रीन समय वाले पेशेवरों, विद्यार्थियों और गहरी मानसिक शांति चाहने वालों के लिए आदर्श।",
+        hi: "लंबे समय तक लैपटॉप या मोबाइल पर काम करने वालों और गहरी मानसिक शांति चाहने वालों के लिए आदर्श।",
       },
     },
     {
@@ -315,16 +322,19 @@ export const siteConfig = {
       category: "detox",
       name: {
         en: "Panchakarma Detox Program",
-        hi: "पंचकर्म शुद्धिकरण कार्यक्रम",
+        hi: "पंचकर्म (संपूर्ण शुद्धि कार्यक्रम)",
       },
-      sanskritSubtitle: "Shodhana · Guided 7 to 14-Day Renewal",
+      sanskritSubtitle: {
+        en: "Shodhana · Guided 7 to 14-Day Renewal",
+        hi: "वैद्य की देखरेख में 7 से 14 दिन का कार्यक्रम",
+      },
       shortDescription: {
         en: "Structured multi-day Ayurvedic cleansing and rejuvenation tailored under our lead Vaidya's supervision.",
-        hi: "हमारे मुख्य वैद्य की देखरेख में 7 से 14 दिनों का व्यवस्थित आयुर्वेदिक शुद्धिकरण एवं पुनर्जीवन कार्यक्रम।",
+        hi: "हमारे मुख्य वैद्य की देखरेख में 7 से 14 दिनों का आयुर्वेदिक शुद्धि और ताज़गी देने वाला कार्यक्रम।",
       },
       description: {
         en: "Our Panchakarma pathways follow classical Purvakarma (preparation with Abhyanga and Swedana) and tailored cleansing protocols designed around your seasonal rhythm, digestion, and energy levels—never rushed or one-size-fits-all.",
-        hi: "हमारा पंचकर्म कार्यक्रम शास्त्रीय पूर्वकर्म (अभ्यंग व स्वेदन) और आपकी ऋतु, पाचन व ऊर्जा के अनुसार व्यक्तिगत शुद्धिकरण चरणों का पालन करता है।",
+        hi: "हमारा पंचकर्म कार्यक्रम बिना किसी जल्दबाज़ी के चलता है। इसमें पहले अभ्यंग और भाप से शरीर को तैयार किया जाता है, और फिर आपके पाचन व ऊर्जा के अनुसार आगे के चरण तय किए जाते हैं।",
       },
       duration: { en: "7 / 14 Days", hi: "7 / 14 दिन" },
       priceInr: 18500,
@@ -336,9 +346,9 @@ export const siteConfig = {
           "Includes daily Vaidya check-ins and diet guidance",
         ],
         hi: [
-          "प्राकृतिक पाचन अग्नि और शरीर की स्फूर्ति को सहयोग",
-          "ऋतु परिवर्तन के समय शरीर के संतुलन के लिए पारंपरिक रूप से उपयोगी",
-          "दैनिक वैद्य परामर्श और आहार मार्गदर्शन शामिल",
+          "पाचन को बेहतर रखने और शरीर में हल्कापन लाने में सहायक",
+          "मौसम बदलने पर शरीर को संतुलित रखने के लिए पारंपरिक रूप से उपयोग",
+          "रोज़ाना वैद्य से सलाह और खान-पान के आसान सुझाव शामिल",
         ],
       },
       whatToExpect: {
@@ -348,14 +358,14 @@ export const siteConfig = {
           "Personalized herbal decoctions and Sattvic home-care plan",
         ],
         hi: [
-          "30 मिनट का विस्तृत प्रकृति व विकृति परामर्श",
-          "प्रतिदिन 90 मिनट की व्यक्तिगत चिकित्साएं",
-          "औषधीय काढ़े और सात्विक दिनचर्या योजना",
+          "30 मिनट की विस्तृत सेहत और दिनचर्या की जांच",
+          "प्रतिदिन 90 मिनट के चुने हुए आयुर्वेदिक उपचार",
+          "हर्बल काढ़ा और घर के लिए सात्विक खान-पान की योजना",
         ],
       },
       suitableFor: {
         en: "Guests ready for a committed 7 or 14-day holistic wellness reset in Bhopal.",
-        hi: "भोपाल में 7 या 14 दिनों के गहन स्वास्थ्य पुनर्संतुलन के लिए तैयार अतिथियों हेतु।",
+        hi: "भोपाल में 7 या 14 दिनों के पूरे सेहत और विश्राम कार्यक्रम के लिए तैयार मेहमानों के लिए।",
       },
     },
     {
@@ -367,14 +377,17 @@ export const siteConfig = {
         en: "Kerala Ayurvedic Massage (Chavitti)",
         hi: "केरल आयुर्वेदिक मालिश",
       },
-      sanskritSubtitle: "Kottakkal Tradition · Deep Marma Release",
+      sanskritSubtitle: {
+        en: "Kottakkal Tradition · Deep Marma Release",
+        hi: "गहरी मांसपेशियों और मर्म बिंदुओं का उपचार",
+      },
       shortDescription: {
         en: "Authentic Kerala-style deep tissue and Marma-point therapy using warm medicated oils on a traditional wooden droni.",
-        hi: "पारंपरिक लकड़ी की द्रोणी पर गुनगुने औषधीय तेलों के साथ केरल शैली की गहन मर्म चिकित्सा।",
+        hi: "लकड़ी की पारंपरिक टेबल पर गुनगुने औषधीय तेलों के साथ केरल शैली की गहरी और आरामदायक मालिश।",
       },
       description: {
         en: "Rooted in Kerala's martial and healing heritage, this invigorating therapy combines firm, synchronized strokes with targeted Marma point stimulation to release deeply held tightness in the back, hips, and shoulders.",
-        hi: "केरल की प्राचीन चिकित्सा परंपरा पर आधारित यह उपचार पीठ, कमर और कंधों की गहरी जकड़न को खोलने के लिए सधे हुए स्पर्श और मर्म बिंदुओं का उपयोग करता है।",
+        hi: "केरल की प्राचीन परंपरा पर आधारित यह मालिश पीठ, कमर और कंधों की पुरानी जकड़न को खोलने के लिए सधी हुई तकनीक और मर्म बिंदुओं के दबाव का उपयोग करती है।",
       },
       duration: { en: "75 mins", hi: "75 मिनट" },
       priceInr: 2600,
@@ -386,9 +399,9 @@ export const siteConfig = {
           "Reinvigorates energy flow along classical Marma points",
         ],
         hi: [
-          "लंबे समय तक बैठकर काम करने से आई मांसपेशियों की जकड़न से राहत",
-          "पीठ और कंधों के लचीलेपन में सहायक",
-          "शास्त्रीय मर्म बिंदुओं के माध्यम से ऊर्जा प्रवाह को संतुलित करता है",
+          "लंबे समय तक बैठकर काम करने से आई कमर और पीठ की जकड़न में आराम",
+          "कंधों और पीठ की सहज गतिशीलता में सहायक",
+          "मर्म बिंदुओं पर हल्के दबाव से शरीर में नई ताज़गी",
         ],
       },
       whatToExpect: {
@@ -398,14 +411,14 @@ export const siteConfig = {
           "Herbal steam bath and soothing post-therapy rest",
         ],
         hi: [
-          "गुनगुने कोट्टमचुक्कादि या धन्वंतरम तैलम का प्रयोग",
-          "पीठ, गर्दन और पैरों पर केंद्रित गहरी लयबद्ध मालिश",
-          "हर्बल वाष्प स्नान और विश्राम",
+          "गुनगुने जड़ी-बूटी युक्त तेल से मालिश की शुरुआत",
+          "पीठ, गर्दन और पैरों पर केंद्रित गहरी और लयबद्ध मालिश",
+          "हर्बल भाप स्नान और बाद में शांत आराम",
         ],
       },
       suitableFor: {
         en: "Those who prefer firmer pressure and targeted relief for back and shoulder stiffness.",
-        hi: "जो लोग गहरी मालिश और पीठ व कंधों की जकड़न से राहत चाहते हैं।",
+        hi: "उन लोगों के लिए जो थोड़ा गहरा दबाव और पीठ व कंधों के खिंचाव से आराम चाहते हैं।",
       },
     },
     {
@@ -415,16 +428,19 @@ export const siteConfig = {
       category: "ritual",
       name: {
         en: "Udvartana Herbal Scrub Ritual",
-        hi: "उद्वर्तन हर्बल उबटन चिकित्सा",
+        hi: "उद्वर्तन (हर्बल उबटन स्क्रब)",
       },
-      sanskritSubtitle: "Churna · Invigorating Dry Herbal Exfoliation",
+      sanskritSubtitle: {
+        en: "Churna · Invigorating Dry Herbal Exfoliation",
+        hi: "ताज़े हर्बल पाउडर से त्वचा निखारने का उपचार",
+      },
       shortDescription: {
         en: "Upward-stroke exfoliation using warm Triphala, Kolakulathadi, and sandalwood herbal powders to refresh sluggish Kapha.",
-        hi: "त्रिफला, चंदन और औषधीय चूर्ण से ऊर्ध्वमुखी उबटन, जो कफ संतुलन और त्वचा की चमक में सहायक है।",
+        hi: "त्रिफला और चंदन के गुनगुने हर्बल उबटन से ऊपर की ओर मालिश, जो सुस्ती दूर करने और त्वचा निखारने में सहायक है।",
       },
       description: {
         en: "Unlike oil-heavy therapies, Udvartana uses warm, dry or lightly oiled herbal churna massaged in brisk upward strokes. It gently exfoliates, stimulates lymphatic warmth, and leaves skin remarkably soft and luminous.",
-        hi: "तैल मालिश के विपरीत, उद्वर्तन में गुनगुने हर्बल चूर्ण से ऊपर की दिशा में मालिश की जाती है, जिससे त्वचा निखरती है और शरीर में हल्कापन महसूस होता है।",
+        hi: "तेल मालिश से अलग, उद्वर्तन में गुनगुने जड़ी-बूटी पाउडर से ऊपर की दिशा में मालिश की जाती है। इससे त्वचा साफ व मुलायम होती है और शरीर में हल्कापन महसूस होता है।",
       },
       duration: { en: "60 mins", hi: "60 मिनट" },
       priceInr: 2400,
@@ -436,9 +452,9 @@ export const siteConfig = {
           "Traditionally used to balance excess Kapha sluggishness",
         ],
         hi: [
-          "शरीर में हल्कापन और स्फूर्ति लाने में सहायक",
-          "त्वचा को सौम्यता से निखारता और कोमल बनाता है",
-          "कफ असंतुलन और आलस्य को दूर करने में पारंपरिक रूप से उपयोगी",
+          "शरीर में स्फूर्ति और हल्कापन महसूस कराने में सहायक",
+          "त्वचा की मृत परत साफ कर प्राकृतिक निखार लाता है",
+          "सुस्ती और भारीपन कम करने के लिए पारंपरिक रूप से उपयोग",
         ],
       },
       whatToExpect: {
@@ -448,14 +464,14 @@ export const siteConfig = {
           "Mild herbal steam and warm rinse",
         ],
         hi: [
-          "सत्र से ठीक पहले ताज़ा तैयार किया गया हर्बल उबटन",
-          "45 मिनट की ऊर्ध्वमुखी हर्बल स्क्रब मालिश",
-          "हल्का वाष्प और गुनगुना स्नान",
+          "सत्र से ठीक पहले ताज़ा तैयार किया गया गुनगुना हर्बल उबटन",
+          "45 मिनट की ऊपर की दिशा में हर्बल स्क्रब मालिश",
+          "हल्की भाप और गुनगुने पानी से स्नान",
         ],
       },
       suitableFor: {
         en: "Ideal for guests seeking skin renewal, lightness, and an energizing non-oily treatment.",
-        hi: "त्वचा की चमक, हल्केपन और ऊर्जावान हर्बल उपचार की चाह रखने वालों के लिए।",
+        hi: "उन मेहमानों के लिए जो बिना ज़्यादा तेल के त्वचा की देखभाल और ताज़गी चाहते हैं।",
       },
     },
     {
@@ -465,16 +481,19 @@ export const siteConfig = {
       category: "ritual",
       name: {
         en: "Pada Abhyanga & Kansa Foot Reflexology",
-        hi: "पादाभ्यंग एवं कांस्य फुट रिफ्लेक्सोलॉजी",
+        hi: "पाद अभ्यंग (कांस्य कटोरी से पैरों की मालिश)",
       },
-      sanskritSubtitle: "Padabhyanga · Bronze Kansa Vatki Therapy",
+      sanskritSubtitle: {
+        en: "Padabhyanga · Bronze Kansa Vatki Therapy",
+        hi: "कांस्य कटोरी और गुनगुने घी/तेल से फुट रिफ्लेक्सोलॉजी",
+      },
       shortDescription: {
         en: "Restorative lower-leg and foot therapy using a traditional three-metal Kansa bowl and warm ghee or sesame oil.",
-        hi: "पारंपरिक कांस्य कटोरी और गुनगुने घी/तिल तेल से पैरों और पिंडलियों की विश्रामदायक चिकित्सा।",
+        hi: "पारंपरिक कांस्य की कटोरी और गुनगुने घी या तिल के तेल से पैरों व पिंडलियों की आरामदायक मालिश।",
       },
       description: {
         en: "In Ayurveda, the soles of the feet hold vital nerve endings connected to the entire body. Our therapists combine thumb-pressure reflexology with warm Kansa vatki gliding to melt away fatigue from standing, walking, or travel.",
-        hi: "आयुर्वेद में पैरों के तलवों को पूरे शरीर की नाड़ियों से जुड़ा माना जाता है। कांस्य कटोरी और मर्म दबाव से पैरों की थकान तुरंत शांत होती है।",
+        hi: "आयुर्वेद में पैरों के तलवों का संबंध पूरे शरीर के आराम से माना जाता है। कांस्य कटोरी और हल्के दबाव की मालिश से दिन भर खड़े रहने या चलने की थकान तुरंत शांत होती है।",
       },
       duration: { en: "45 mins", hi: "45 मिनट" },
       priceInr: 1400,
@@ -486,9 +505,9 @@ export const siteConfig = {
           "Balances excess heat through traditional Kansa metal",
         ],
         hi: [
-          "थके हुए पैरों और पिंडलियों के भारीपन को शांत करता है",
-          "शाम के समय लेने पर सुखद नींद में सहायक",
-          "पारंपरिक कांस्य धातु से शरीर की अतिरिक्त ऊष्मा संतुलित होती है",
+          "थके हुए पैरों और पिंडलियों के दर्द व भारीपन को शांत करता है",
+          "शाम के समय लेने पर अच्छी नींद में सहायक",
+          "कांस्य धातु की मालिश से पैरों की जलन और गर्मी में राहत",
         ],
       },
       whatToExpect: {
@@ -498,14 +517,14 @@ export const siteConfig = {
           "Warm herbal towel wrap",
         ],
         hi: [
-          "गुलाब और खस युक्त गुनगुने जल में पाद-प्रक्षालन",
-          "30 मिनट की कांस्य कटोरी व मर्म पाद चिकित्सा",
-          "गुनगुने हर्बल तौलिये से विश्राम",
+          "गुलाब और खस वाले गुनगुने पानी में पैरों की धुलाई",
+          "30 मिनट की कांस्य कटोरी और मर्म फुट मालिश",
+          "गुनगुने तौलिये से आरामदायक सेंक",
         ],
       },
       suitableFor: {
         en: "A wonderful standalone express ritual or add-on after a busy day in Bhopal.",
-        hi: "व्यस्त दिन के बाद त्वरित विश्राम या किसी अन्य थेरेपी के साथ जोड़ने के लिए उत्तम।",
+        hi: "भोपाल में व्यस्त दिन के बाद तुरंत आराम पाने या किसी अन्य उपचार के साथ लेने के लिए बेहतरीन।",
       },
     },
     {
@@ -515,20 +534,23 @@ export const siteConfig = {
       category: "package",
       name: {
         en: "Couple Sanctuary Retreat",
-        hi: "कपल सैंक्चुअरी रिट्रीट",
+        hi: "कपल रिट्रीट पैकेज",
       },
-      sanskritSubtitle: "Yugala · Private Twin-Suite Experience",
+      sanskritSubtitle: {
+        en: "Yugala · Private Twin-Suite Experience",
+        hi: "दो लोगों के लिए निजी सुइट में विशेष उपचार",
+      },
       shortDescription: {
         en: "A tranquil 120-minute private suite ritual for two—synchronized Abhyanga, Kansa foot therapy, herbal steam, and saffron milk.",
-        hi: "दो लोगों के लिए 120 मिनट का निजी सुइट अनुभव—अभ्यंग, पादाभ्यंग, हर्बल स्वेदन और केसर पेय।",
+        hi: "दो लोगों के लिए 120 मिनट का निजी कमरे का पैकेज—अभ्यंग मालिश, पाद अभ्यंग, हर्बल भाप और केसर पेय।",
       },
       description: {
         en: "Designed for anniversaries, quiet weekends, or unhurried reconnection. Enjoy side-by-side traditional therapies in our candlelit teakwood couple suite, followed by private lounge time with warm kesar-badam or herbal kashayam.",
-        hi: "वर्षगांठ या शांत सप्ताहांत के लिए विशेष रूप से तैयार। हमारे निजी टीकवुड कपल सुइट में साथ-साथ पारंपरिक आयुर्वेदिक चिकित्सा और विश्राम का आनंद लें।",
+        hi: "शादी की सालगिरह या शांत वीकेंड के लिए खास पैकेज। हमारे निजी सागौन कपल सुइट में साथ-साथ पारंपरिक आयुर्वेदिक मालिश और बाद में केसर-बादाम पेय के साथ आराम का आनंद लें।",
       },
       duration: { en: "120 mins", hi: "120 मिनट" },
       priceInr: 5800,
-      priceDisplay: { en: "₹5,800 per couple", hi: "₹5,800 (दोनों के लिए)" },
+      priceDisplay: { en: "₹5,800 per couple", hi: "₹5,800 (दो लोगों के लिए)" },
       benefits: {
         en: [
           "Private couple suite with dedicated therapists",
@@ -536,9 +558,9 @@ export const siteConfig = {
           "Complimentary herbal tea and floral welcome",
         ],
         hi: [
-          "निजी कपल सुइट और समर्पित चिकित्सक",
-          "अभ्यंग + पादाभ्यंग + हर्बल वाष्प स्नान शामिल",
-          "हर्बल पेय और पुष्प स्वागत के साथ",
+          "निजी कपल कमरा और समर्पित थेरेपिस्ट",
+          "अभ्यंग मालिश, पाद अभ्यंग और हर्बल भाप शामिल",
+          "फूलों से स्वागत और हर्बल पेय शामिल",
         ],
       },
       whatToExpect: {
@@ -548,14 +570,14 @@ export const siteConfig = {
           "25-minute Kansa foot therapy & steam, plus 20-minute private lounge rest",
         ],
         hi: [
-          "निजी सुइट में हर्बल पेय के साथ स्वागत",
-          "75 मिनट की समकालिक अभ्यंग व सिर की मालिश",
-          "25 मिनट कांस्य पाद चिकित्सा व स्वेदन, तथा 20 मिनट निजी विश्राम",
+          "निजी कमरे में गुनगुने हर्बल पेय से स्वागत",
+          "75 मिनट की एक साथ अभ्यंग और सिर की मालिश",
+          "25 मिनट कांस्य पैरों की मालिश व भाप, और 20 मिनट निजी लाउंज में आराम",
         ],
       },
       suitableFor: {
         en: "Couples, spouses, or close family members seeking a serene shared sanctuary.",
-        hi: "दंपत्तियों या परिवारजनों के लिए जो साथ में शांत विश्राम का अनुभव चाहते हैं।",
+        hi: "दंपत्तियों या परिवार के सदस्यों के लिए जो साथ में शांत स्पा अनुभव चाहते हैं।",
       },
     },
     {
@@ -565,18 +587,21 @@ export const siteConfig = {
       category: "package",
       name: {
         en: "Swasthya Monthly Wellness Membership",
-        hi: "स्वास्थ्य मासिक वेलनेस सदस्यता",
+        hi: "मासिक वेलनेस मेंबरशिप",
       },
-      sanskritSubtitle: "Dinacharya · Consistent Monthly Care",
+      sanskritSubtitle: {
+        en: "Dinacharya · Consistent Monthly Care",
+        hi: "हर महीने नियमित सेहत और विश्राम योजना",
+      },
       shortDescription: {
         en: "Two signature 60-minute therapies every month, seasonal Vaidya check-ins, and 15% savings on add-on rituals.",
-        hi: "हर महीने दो 60-मिनट की प्रमुख थेरेपी, मौसमी वैद्य परामर्श और अतिरिक्त सेवाओं पर 15% की बचत।",
+        hi: "हर महीने दो 60-मिनट के प्रमुख उपचार, मौसमी वैद्य सलाह और अतिरिक्त सेवाओं पर 15% की बचत।",
       },
       description: {
         en: "Ayurveda works best as a steady rhythm rather than an occasional indulgence. Our Monthly Membership makes authentic Abhyanga, Shirodhara, or Udvartana part of your monthly self-care in M.P. Nagar.",
-        hi: "आयुर्वेद का सर्वोत्तम लाभ नियमित दिनचर्या से मिलता है। हमारी मासिक सदस्यता आपके स्वास्थ्य देखभाल को सहज और किफायती बनाती है।",
+        hi: "आयुर्वेद का सबसे अच्छा असर नियमित देखभाल से दिखता है। हमारी मासिक मेंबरशिप एम.पी. नगर में अभ्यंग, शिरोधारा या उद्वर्तन को आपकी मासिक दिनचर्या का आसान हिस्सा बनाती है।",
       },
-      duration: { en: "Monthly Plan", hi: "मासिक योजना" },
+      duration: { en: "Monthly Plan", hi: "मासिक पैकेज" },
       priceInr: 3900,
       priceDisplay: { en: "₹3,900 / month", hi: "₹3,900 / माह" },
       benefits: {
@@ -586,9 +611,9 @@ export const siteConfig = {
           "1 complimentary guest pass every quarter",
         ],
         hi: [
-          "प्रति माह दो 60-मिनट के प्रमुख सत्र (अभ्यंग, केरल या उद्वर्तन)",
-          "शिरोधारा, पंचकर्म और कपल रिट्रीट पर 15% विशेष छूट",
-          "प्रत्येक तिमाही एक अतिथि पास निःशुल्क",
+          "हर महीने दो 60-मिनट के प्रमुख सत्र (अभ्यंग, केरल मालिश या उद्वर्तन)",
+          "शिरोधारा, पंचकर्म और कपल रिट्रीट पर 15% की छूट",
+          "हर तीन महीने में एक मेहमान के लिए मुफ्त पास",
         ],
       },
       whatToExpect: {
@@ -598,22 +623,25 @@ export const siteConfig = {
           "Flexible rollover for up to 1 unused session",
         ],
         hi: [
-          "व्हाट्सएप द्वारा सप्ताहांत व शाम के समय की प्राथमिकता बुकिंग",
-          "बिना अतिरिक्त शुल्क के मौसमी प्रकृति परामर्श",
-          "एक अप्रयुक्त सत्र को अगले माह में उपयोग करने की सुविधा",
+          "WhatsApp पर वीकेंड और शाम के समय में प्राथमिकता बुकिंग",
+          "बिना किसी अतिरिक्त शुल्क के मौसमी सेहत जांच",
+          "एक बचा हुआ सत्र अगले महीने उपयोग करने की सुविधा",
         ],
       },
       suitableFor: {
         en: "Bhopal residents committed to preventive, stress-free monthly wellness.",
-        hi: "भोपाल के निवासियों के लिए जो नियमित निवारक स्वास्थ्य देखभाल चाहते हैं।",
+        hi: "भोपाल के उन निवासियों के लिए जो हर महीने नियमित रूप से अपनी सेहत का ध्यान रखना चाहते हैं।",
       },
     },
   ] as ServiceItem[],
   packages: [
     {
       id: "prana-restore",
-      name: { en: "Prana Restore Half-Day", hi: "प्राण रिस्टोर हाफ-डे" },
-      subtitle: { en: "Abhyanga + Shirodhara + Herbal Steam", hi: "अभ्यंग + शिरोधारा + हर्बल स्वेदन" },
+      name: { en: "Prana Restore Half-Day", hi: "प्राण रिस्टोर: आधे दिन का पैकेज" },
+      subtitle: {
+        en: "Abhyanga + Shirodhara + Herbal Steam",
+        hi: "अभ्यंग + शिरोधारा + हर्बल भाप",
+      },
       duration: { en: "2.5 Hours", hi: "2.5 घंटे" },
       priceDisplay: { en: "₹4,400", hi: "₹4,400" },
       originalPriceDisplay: { en: "₹5,000", hi: "₹5,000" },
@@ -626,10 +654,10 @@ export const siteConfig = {
           "Herbal steam, bath & warm Kashayam tea",
         ],
         hi: [
-          "संक्षिप्त वैद्य प्रकृति परीक्षण",
-          "60 मिनट गुनगुने तेल से अभ्यंग",
-          "45 मिनट ब्राह्मी शिरोधारा",
-          "हर्बल वाष्प, स्नान एवं गुनगुना काढ़ा",
+          "वैद्य द्वारा सेहत की संक्षिप्त जांच",
+          "गुनगुने तेल से 60 मिनट की अभ्यंग मालिश",
+          "45 मिनट की ब्राह्मी शिरोधारा",
+          "हर्बल भाप, स्नान और गुनगुनी हर्बल चाय",
         ],
       },
       whatsappMessage:
@@ -637,10 +665,10 @@ export const siteConfig = {
     },
     {
       id: "couple-retreat-pkg",
-      name: { en: "Couple Sanctuary Retreat", hi: "कपल सैंक्चुअरी रिट्रीट" },
+      name: { en: "Couple Sanctuary Retreat", hi: "कपल रिट्रीट पैकेज" },
       subtitle: {
         en: "Private Suite · Synchronized Ritual for Two",
-        hi: "निजी सुइट · दोनों के लिए समकालिक चिकित्सा",
+        hi: "निजी कमरा · दो लोगों के लिए एक साथ उपचार",
       },
       duration: { en: "2 Hours", hi: "2 घंटे" },
       priceDisplay: { en: "₹5,800", hi: "₹5,800" },
@@ -653,9 +681,9 @@ export const siteConfig = {
           "Saffron-almond infusion in private lounge",
         ],
         hi: [
-          "निजी कपल उपचार सुइट",
-          "दोनों के लिए 75 मिनट का समकालिक अभ्यंग",
-          "25 मिनट कांस्य पाद चिकित्सा एवं स्वेदन",
+          "निजी और शांत कपल कमरा",
+          "दोनों के लिए 75 मिनट की अभ्यंग मालिश",
+          "25 मिनट कांस्य पैरों की मालिश और भाप",
           "निजी लाउंज में केसर-बादाम पेय",
         ],
       },
@@ -664,8 +692,11 @@ export const siteConfig = {
     },
     {
       id: "swasthya-monthly",
-      name: { en: "Swasthya Monthly Membership", hi: "स्वास्थ्य मासिक सदस्यता" },
-      subtitle: { en: "Consistent Monthly Dinacharya Care", hi: "नियमित मासिक दिनचर्या देखभाल" },
+      name: { en: "Swasthya Monthly Membership", hi: "मासिक वेलनेस मेंबरशिप" },
+      subtitle: {
+        en: "Consistent Monthly Dinacharya Care",
+        hi: "हर महीने नियमित सेहत और विश्राम योजना",
+      },
       duration: { en: "2 Sessions / Month", hi: "2 सत्र / माह" },
       priceDisplay: { en: "₹3,900 / mo", hi: "₹3,900 / माह" },
       includes: {
@@ -676,10 +707,10 @@ export const siteConfig = {
           "Seasonal Vaidya check-in included",
         ],
         hi: [
-          "प्रति माह कोई भी दो 60-मिनट की थेरेपी",
-          "शिरोधारा, पंचकर्म और अतिरिक्त सेवाओं पर 15% छूट",
-          "शाम व सप्ताहांत की प्राथमिकता बुकिंग",
-          "मौसमी वैद्य परामर्श शामिल",
+          "हर महीने कोई भी दो 60-मिनट के उपचार",
+          "शिरोधारा, पंचकर्म और अन्य सेवाओं पर 15% छूट",
+          "WhatsApp पर शाम व वीकेंड की प्राथमिकता बुकिंग",
+          "मौसमी वैद्य सलाह शामिल",
         ],
       },
       whatsappMessage:
@@ -690,55 +721,83 @@ export const siteConfig = {
     {
       id: "vaidya-menon",
       name: "Vaidya Raghavan Menon",
-      role: { en: "Lead Ayurvedic Physician (B.A.M.S.)", hi: "मुख्य आयुर्वेद चिकित्सक (B.A.M.S.)" },
-      credentials: "B.A.M.S. (Kottakkal), MD Ayurveda",
+      nameHi: "वैद्य राघवन मेनन",
+      role: {
+        en: "Lead Ayurvedic Physician (B.A.M.S.)",
+        hi: "मुख्य आयुर्वेद वैद्य (बी.ए.एम.एस.)",
+      },
+      credentials: {
+        en: "B.A.M.S. (Kottakkal), MD Ayurveda",
+        hi: "बी.ए.एम.एस. (कोट्टक्कल), एमडी आयुर्वेद",
+      },
       experienceYears: 14,
       lineage: { en: "Trained in Malappuram, Kerala", hi: "मलप्पुरम, केरल में प्रशिक्षित" },
       specialties: {
         en: ["Prakriti Assessment", "Panchakarma Planning", "Stress & Sleep Support"],
-        hi: ["प्रकृति परीक्षण", "पंचकर्म योजना", "तनाव एवं निद्रा संतुलन"],
+        hi: ["सेहत जांच", "पंचकर्म योजना", "तनाव और नींद में आराम"],
       },
       imageKey: "therapist-1",
     },
     {
       id: "anitha-nair",
       name: "Anitha Kumari Nair",
-      role: { en: "Senior Kerala Panchakarma Specialist", hi: "वरिष्ठ केरल पंचकर्म विशेषज्ञ" },
-      credentials: "Diploma in Ayurvedic Panchakarma (Thrissur)",
+      nameHi: "अनिता कुमारी नायर",
+      role: {
+        en: "Senior Kerala Panchakarma Specialist",
+        hi: "वरिष्ठ केरल पंचकर्म थेरेपिस्ट",
+      },
+      credentials: {
+        en: "Diploma in Ayurvedic Panchakarma (Thrissur)",
+        hi: "पंचकर्म डिप्लोमा (त्रिशूर, केरल)",
+      },
       experienceYears: 11,
-      lineage: { en: "11 years in classical Kerala spas", hi: "शास्त्रीय केरल केंद्रों में 11 वर्ष का अनुभव" },
+      lineage: {
+        en: "11 years in classical Kerala spas",
+        hi: "केरल के पारंपरिक केंद्रों में 11 वर्ष का अनुभव",
+      },
       specialties: {
         en: ["Shirodhara", "Abhyanga", "Post-Natal & Women's Wellness"],
-        hi: ["शिरोधारा", "अभ्यंग", "महिला स्वास्थ्य देखभाल"],
+        hi: ["शिरोधारा", "अभ्यंग", "महिला सेहत देखभाल"],
       },
       imageKey: "therapist-3",
     },
     {
       id: "suresh-pillai",
       name: "Suresh Babu Pillai",
-      role: { en: "Senior Marma & Kerala Massage Therapist", hi: "वरिष्ठ मर्म एवं केरल मालिश चिकित्सक" },
-      credentials: "Certified Marma & Kalari Chikitsa Practitioner",
+      nameHi: "सुरेश बाबू पिल्लई",
+      role: {
+        en: "Senior Marma & Kerala Massage Therapist",
+        hi: "वरिष्ठ केरल मालिश थेरेपिस्ट",
+      },
+      credentials: {
+        en: "Certified Marma & Kalari Chikitsa Practitioner",
+        hi: "प्रमाणित मर्म एवं कलरी मालिश विशेषज्ञ",
+      },
       experienceYears: 10,
       lineage: { en: "Trained in Thiruvananthapuram", hi: "तिरुवनंतपुरम में प्रशिक्षित" },
       specialties: {
         en: ["Kerala Chavitti Massage", "Back & Neck Stiffness", "Sports Recovery"],
-        hi: ["केरल चावित्ती मालिश", "पीठ व गर्दन की जकड़न", "मर्म चिकित्सा"],
+        hi: ["केरल आयुर्वेदिक मालिश", "पीठ व गर्दन की जकड़न", "मर्म उपचार"],
       },
       imageKey: "therapist-2",
     },
     {
       id: "meera-sharma",
       name: "Meera Sharma",
+      nameHi: "मीरा शर्मा",
       role: {
         en: "Herbal Rituals & Kansa Reflexology Specialist",
-        hi: "हर्बल उपचार एवं कांस्य रिफ्लेक्सोलॉजी विशेषज्ञ",
+        hi: "हर्बल उपचार और फुट रिफ्लेक्सोलॉजी थेरेपिस्ट",
       },
-      credentials: "Certified Ayurvedic Therapist (Bhopal & Rishikesh)",
+      credentials: {
+        en: "Certified Ayurvedic Therapist (Bhopal & Rishikesh)",
+        hi: "प्रमाणित आयुर्वेद थेरेपिस्ट (भोपाल व ऋषिकेश)",
+      },
       experienceYears: 7,
-      lineage: { en: "7 years serving Bhopal guests", hi: "भोपाल में 7 वर्षों से सेवारत" },
+      lineage: { en: "7 years serving Bhopal guests", hi: "भोपाल में 7 वर्षों का अनुभव" },
       specialties: {
         en: ["Udvartana Herbal Scrub", "Kansa Foot Reflexology", "Couple Retreats"],
-        hi: ["उद्वर्तन हर्बल उबटन", "कांस्य पाद चिकित्सा", "कपल रिट्रीट"],
+        hi: ["उद्वर्तन हर्बल स्क्रब", "पाद अभ्यंग", "कपल रिट्रीट पैकेज"],
       },
       imageKey: "therapist-4",
     },
@@ -746,51 +805,51 @@ export const siteConfig = {
   testimonials: [
     {
       id: "t1",
-      name: "Ananya Deshmukh",
+      name: { en: "Ananya Deshmukh", hi: "अनन्या देशमुख" },
       area: { en: "Arera Colony, Bhopal", hi: "अरेरा कॉलोनी, भोपाल" },
       rating: 5,
       service: { en: "Shirodhara & Abhyanga", hi: "शिरोधारा और अभ्यंग" },
       quote: {
         en: "The moment you step inside from M.P. Nagar's traffic, the noise disappears. The warm Brahmi Shirodhara gave me the deepest sleep I have had in months. Spotlessly clean rooms.",
-        hi: "एम.पी. नगर के शोर से भीतर कदम रखते ही अद्भुत शांति महसूस होती है। गुनगुनी ब्राह्मी शिरोधारा के बाद महीनों बाद इतनी गहरी नींद आई। कमरे बेहद स्वच्छ हैं।",
+        hi: "एम.पी. नगर के शोर से अंदर आते ही एकदम शांत माहौल मिलता है। गुनगुने ब्राह्मी तेल से हुई शिरोधारा के बाद मुझे महीनों बाद इतनी अच्छी नींद आई। कमरे बहुत साफ-सुथरे हैं।",
       },
-      dateLabel: "2 weeks ago",
+      dateLabel: { en: "2 weeks ago", hi: "2 सप्ताह पहले" },
     },
     {
       id: "t2",
-      name: "Rajeshwar Tiwari",
+      name: { en: "Rajeshwar Tiwari", hi: "राजेश्वर तिवारी" },
       area: { en: "Kolar Road, Bhopal", hi: "कोलार रोड, भोपाल" },
       rating: 5,
       service: { en: "Kerala Ayurvedic Massage", hi: "केरल आयुर्वेदिक मालिश" },
       quote: {
         en: "Authentic Kerala therapists who actually understand Marma points, not a generic hotel spa. My lower-back stiffness after long drives improved noticeably after two sessions.",
-        hi: "यहाँ के केरल-प्रशिक्षित चिकित्सक वास्तव में मर्म बिंदुओं को समझते हैं। लंबी ड्राइव के बाद होने वाली कमर की जकड़न में दो सत्रों में ही काफी आराम मिला।",
+        hi: "यहां के केरल से प्रशिक्षित थेरेपिस्ट सच में सही बिंदुओं को समझते हैं, यह कोई आम सैलून जैसा स्पा नहीं है। लंबी ड्राइविंग के बाद होने वाली कमर की जकड़न में दो सत्रों में काफी आराम मिला।",
       },
-      dateLabel: "1 month ago",
+      dateLabel: { en: "1 month ago", hi: "1 महीने पहले" },
     },
     {
       id: "t3",
-      name: "Dr. Priya & Vivek Joshi",
+      name: { en: "Dr. Priya & Vivek Joshi", hi: "डॉ. प्रिया और विवेक जोशी" },
       area: { en: "Shahpura, Bhopal", hi: "शाहपुरा, भोपाल" },
       rating: 5,
-      service: { en: "Couple Sanctuary Retreat", hi: "कपल सैंक्चुअरी रिट्रीट" },
+      service: { en: "Couple Sanctuary Retreat", hi: "कपल रिट्रीट पैकेज" },
       quote: {
         en: "Booked the couple retreat for our anniversary. Unhurried, respectful, warm sesame oil, and wonderful herbal tea afterwards. Worth every rupee.",
-        hi: "हमने अपनी वर्षगांठ पर कपल रिट्रीट बुक किया। शांत वातावरण, शुद्ध गुनगुना तेल और अंत में हर्बल चाय—बेहद यादगार अनुभव रहा।",
+        hi: "हमने अपनी सालगिरह पर कपल रिट्रीट पैकेज बुक किया था। बेहद शांत माहौल, शुद्ध गुनगुना तिल का तेल और बाद में हर्बल चाय—पूरा अनुभव बहुत अच्छा रहा।",
       },
-      dateLabel: "1 month ago",
+      dateLabel: { en: "1 month ago", hi: "1 महीने पहले" },
     },
     {
       id: "t4",
-      name: "Siddharth Malhotra",
+      name: { en: "Siddharth Malhotra", hi: "सिद्धार्थ मल्होत्रा" },
       area: { en: "Habibganj, Bhopal", hi: "हबीबगंज, भोपाल" },
       rating: 5,
-      service: { en: "7-Day Panchakarma", hi: "7-दिवसीय पंचकर्म" },
+      service: { en: "7-Day Panchakarma", hi: "7-दिन का पंचकर्म" },
       quote: {
         en: "Vaidya Menon took time to explain my Prakriti before starting. Seven days of Abhyanga and steam left me feeling lighter and far more energetic.",
-        hi: "वैद्य मेनन ने शुरू करने से पहले मेरी प्रकृति को विस्तार से समझाया। सात दिनों के उपचार के बाद शरीर में नई हल्कीपन और ऊर्जा का अनुभव हुआ।",
+        hi: "वैद्य मेनन ने शुरू करने से पहले आराम से मेरे शरीर की ज़रूरत समझाई। सात दिनों की अभ्यंग मालिश और भाप के बाद शरीर में बहुत हल्कापन और ताज़गी महसूस हुई।",
       },
-      dateLabel: "2 months ago",
+      dateLabel: { en: "2 months ago", hi: "2 महीने पहले" },
     },
   ] as TestimonialItem[],
   gallery: [
@@ -801,11 +860,11 @@ export const siteConfig = {
       category: { en: "Treatment Suites", hi: "उपचार कक्ष" },
       alt: {
         en: "Teakwood treatment suite with warm ambient lighting at Ayurveda Bhopal",
-        hi: "आयुर्वेद भोपाल में गर्म रोशनी वाला टीकवुड उपचार कक्ष",
+        hi: "आयुर्वेद भोपाल में गर्म रोशनी वाला लकड़ी का उपचार कक्ष",
       },
       caption: {
         en: "Private Teakwood Therapy Suite · M.P. Nagar",
-        hi: "निजी टीकवुड चिकित्सा कक्ष · एम.पी. नगर",
+        hi: "निजी लकड़ी की टेबल वाला उपचार कक्ष · एम.पी. नगर",
       },
     },
     {
@@ -815,39 +874,39 @@ export const siteConfig = {
       category: { en: "Shirodhara", hi: "शिरोधारा" },
       alt: {
         en: "Traditional copper Shirodhara vessel suspended above wooden droni",
-        hi: "लकड़ी की द्रोणी के ऊपर लटका पारंपरिक तांबे का शिरोधारा पात्र",
+        hi: "लकड़ी की टेबल के ऊपर लटका तांबे का शिरोधारा बर्तन",
       },
       caption: {
         en: "Copper Dhara Patra for Shirodhara",
-        hi: "शिरोधारा हेतु तांबे का धारा पात्र",
+        hi: "शिरोधारा के लिए तांबे का पारंपरिक बर्तन",
       },
     },
     {
       id: "g3",
       imageKey: "gallery-3",
       aspect: "landscape",
-      category: { en: "Herbal Craft", hi: "हर्बल निर्माण" },
+      category: { en: "Herbal Craft", hi: "हर्बल तैयारी" },
       alt: {
         en: "Freshly tied herbal poultices and botanicals in brass bowls",
-        hi: "पीतल के पात्र में ताज़ी बंधी हर्बल पोटली और जड़ी-बूटियां",
+        hi: "पीतल की कटोरी में ताज़ी बंधी हर्बल पोटली और जड़ी-बूटियां",
       },
       caption: {
         en: "Freshly Prepared Herbal Kizhi Poultices",
-        hi: "ताज़ी तैयार हर्बल किझी पोटली",
+        hi: "ताज़ी तैयार की गई हर्बल पोटली",
       },
     },
     {
       id: "g4",
       imageKey: "gallery-4",
       aspect: "landscape",
-      category: { en: "Apothecary", hi: "औषधालय" },
+      category: { en: "Apothecary", hi: "औषधीय तेल" },
       alt: {
         en: "Classical Kerala medicated oils arranged in apothecary",
-        hi: "औषधालय में सजे शास्त्रीय केरल औषधीय तेल",
+        hi: "अलमारी में सजे केरल के पारंपरिक औषधीय तेल",
       },
       caption: {
         en: "Small-Batch Kerala Tailam Apothecary",
-        hi: "शास्त्रीय केरल तैलम औषधालय",
+        hi: "केरल के शुद्ध औषधीय तेलों का संग्रह",
       },
     },
     {
@@ -857,25 +916,25 @@ export const siteConfig = {
       category: { en: "Relaxation Lounge", hi: "विश्राम कक्ष" },
       alt: {
         en: "Quiet post-therapy lounge corner with natural stone and greenery",
-        hi: "प्राकृतिक पत्थर और हरियाली के साथ शांत विश्राम कक्ष",
+        hi: "प्राकृतिक पत्थर और पौधों के साथ शांत विश्राम कोना",
       },
       caption: {
         en: "Post-Therapy Courtyard Lounge",
-        hi: "चिकित्सा उपरांत शांत लाउंज",
+        hi: "उपचार के बाद आराम करने का शांत लाउंज",
       },
     },
     {
       id: "g6",
       imageKey: "gallery-6",
       aspect: "landscape",
-      category: { en: "Hospitality", hi: "आतिथ्य" },
+      category: { en: "Hospitality", hi: "सत्कार" },
       alt: {
         en: "Warm herbal kashayam tea served in brass cup after therapy",
-        hi: "चिकित्सा के बाद पीतल के कप में परोसा गया गुनगुना हर्बल काढ़ा",
+        hi: "उपचार के बाद पीतल के कप में परोसी गई गुनगुनी हर्बल चाय",
       },
       caption: {
         en: "Complimentary Tulsi-Ginger Kashayam",
-        hi: "निःशुल्क तुलसी-अदरक काढ़ा",
+        hi: "मुफ्त तुलसी-अदरक की गुनगुनी हर्बल चाय",
       },
     },
   ] as GalleryItem[],
@@ -888,73 +947,73 @@ export const siteConfig = {
       },
       answer: {
         en: "The fastest way is via WhatsApp (+91 98765 43210) or our quick booking form, which prepares a pre-filled WhatsApp request with your preferred service, date, and time. Walk-ins are welcome subject to suite availability.",
-        hi: "सबसे तेज़ तरीका व्हाट्सएप (+91 98765 43210) या हमारा बुकिंग फॉर्म है, जो आपकी पसंदीदा सेवा, तारीख और समय के साथ संदेश तैयार करता है। कक्ष उपलब्ध होने पर वॉक-इन भी स्वीकार हैं।",
+        hi: "सबसे आसान तरीका WhatsApp (+91 98765 43210) या हमारा बुकिंग फॉर्म है, जो आपकी चुनी हुई सेवा, तारीख और समय के साथ संदेश तैयार कर देता है। कमरा खाली होने पर आप सीधे आकर भी सत्र ले सकते हैं।",
       },
     },
     {
       id: "faq-2",
       question: {
         en: "Are male and female therapists available?",
-        hi: "क्या पुरुष और महिला दोनों चिकित्सक उपलब्ध हैं?",
+        hi: "क्या पुरुष और महिला दोनों थेरेपिस्ट उपलब्ध हैं?",
       },
       answer: {
         en: "Yes. Following traditional Ayurvedic etiquette, male guests are attended by male therapists and female guests by female therapists. Private couple suites are also available.",
-        hi: "जी हां। पारंपरिक आयुर्वेदिक मर्यादा के अनुसार पुरुष अतिथियों के लिए पुरुष चिकित्सक और महिला अतिथियों के लिए महिला चिकित्सक उपलब्ध हैं। निजी कपल सुइट भी उपलब्ध हैं।",
+        hi: "जी हां। पारंपरिक नियमों के अनुसार पुरुष मेहमानों के लिए पुरुष थेरेपिस्ट और महिला मेहमानों के लिए महिला थेरेपिस्ट उपलब्ध हैं। निजी कपल कमरे भी मिलते हैं।",
       },
     },
     {
       id: "faq-3",
       question: {
         en: "Do I need to bring anything for my session?",
-        hi: "क्या मुझे सत्र के लिए कुछ साथ लाना होगा?",
+        hi: "क्या मुझे अपने साथ कुछ लाना होगा?",
       },
       answer: {
         en: "No. We provide freshly sanitized cotton wraps, disposable innerwear, herbal bath powder (Snana Churna), warm towels, and private shower facilities in every suite.",
-        hi: "नहीं। प्रत्येक कक्ष में स्वच्छ सूती वस्त्र, डिस्पोज़ेबल इनरवियर, हर्बल स्नान चूर्ण, गुनगुने तौलिये और निजी स्नानघर की सुविधा उपलब्ध है।",
+        hi: "नहीं। हर कमरे में साफ सूती कपड़े, डिस्पोजेबल इनरवियर, हर्बल नहाने का पाउडर, गुनगुने तौलिये और निजी बाथरूम की सुविधा मौजूद रहती है।",
       },
     },
     {
       id: "faq-4",
       question: {
         en: "Is parking available near Plot 12, Zone-II, M.P. Nagar?",
-        hi: "क्या एम.पी. नगर ज़ोन-II में पार्किंग की सुविधा है?",
+        hi: "क्या एम.पी. नगर ज़ोन-2 में पार्किंग की सुविधा है?",
       },
       answer: {
         en: "Yes, dedicated two-wheeler and car parking is available right outside our Zone-II M.P. Nagar sanctuary, a 3-minute drive from Rani Kamalapati (Habibganj) Railway Station.",
-        hi: "जी हां, ज़ोन-II एम.पी. नगर स्थित हमारे केंद्र के बाहर दोपहिया और कार पार्किंग उपलब्ध है। यह रानी कमलापति रेलवे स्टेशन से केवल 3 मिनट की दूरी पर है।",
+        hi: "जी हां, एम.पी. नगर ज़ोन-2 में हमारे केंद्र के ठीक बाहर कार और दोपहिया वाहन पार्किंग की जगह है। यह रानी कमलापति रेलवे स्टेशन से केवल 3 मिनट की दूरी पर है।",
       },
     },
     {
       id: "faq-5",
       question: {
         en: "What should I avoid right before or after an Ayurvedic massage?",
-        hi: "आयुर्वेदिक मालिश से पहले और बाद में क्या सावधानी रखनी चाहिए?",
+        hi: "मालिश से पहले और बाद में किन बातों का ध्यान रखना चाहिए?",
       },
       answer: {
         en: "Avoid heavy meals 60–90 minutes prior to your therapy. Afterwards, rest for 20 minutes, drink warm water, and avoid cold drafts or chilled beverages for the rest of the day.",
-        hi: "थेरेपी से 60–90 मिनट पहले भारी भोजन न करें। सत्र के बाद 20 मिनट विश्राम करें, गुनगुना पानी पिएं और उस दिन ठंडी हवा या ठंडे पेय से बचें।",
+        hi: "उपचार से 60 से 90 मिनट पहले भारी खाना न खाएं। सत्र के बाद 20 मिनट आराम करें, गुनगुना पानी पिएं और उस दिन बहुत ठंडी चीज़ें पीने या तेज़ ठंडी हवा से बचें।",
       },
     },
     {
       id: "faq-6",
       question: {
         en: "Can Ayurveda therapies replace my doctor's medical treatment?",
-        hi: "क्या आयुर्वेदिक थेरेपी डॉक्टर के इलाज का विकल्प है?",
+        hi: "क्या आयुर्वेदिक मालिश डॉक्टर के इलाज की जगह ले सकती है?",
       },
       answer: {
         en: "No. Our spa therapies are traditional wellness practices that support relaxation, circulation, and general balance. If you have an acute medical condition, recent surgery, fever, or pregnancy, please consult your physician first and inform our Vaidya.",
-        hi: "नहीं। हमारी स्पा थेरेपी पारंपरिक वेलनेस पद्धतियां हैं जो विश्राम और संतुलन में सहयोग करती हैं। किसी गंभीर बीमारी, हालिया सर्जरी, बुखार या गर्भावस्था की स्थिति में कृपया अपने डॉक्टर से परामर्श लें और हमारे वैद्य को सूचित करें।",
+        hi: "नहीं। हमारे स्पा के उपचार आराम देने और सेहत में सहयोग करने के पारंपरिक तरीके हैं। अगर आपको कोई गंभीर बीमारी, हाल में हुई सर्जरी, बुखार या गर्भावस्था है, तो पहले अपने डॉक्टर से पूछें और हमारे वैद्य को जरूर बताएं।",
       },
     },
   ] as FaqItem[],
   nav: [
-    { href: "/", hiHref: "/hi/", label: { en: "Home", hi: "मुख्य पृष्ठ" } },
+    { href: "/", hiHref: "/hi/", label: { en: "Home", hi: "होम" } },
     { href: "/services/", hiHref: "/hi/services/", label: { en: "Services", hi: "सेवाएं" } },
     { href: "/packages/", hiHref: "/hi/packages/", label: { en: "Packages", hi: "पैकेज" } },
-    { href: "/therapists/", hiHref: "/therapists/", label: { en: "Therapists", hi: "चिकित्सक" } },
+    { href: "/therapists/", hiHref: "/therapists/", label: { en: "Therapists", hi: "थेरेपिस्ट" } },
     { href: "/about/", hiHref: "/hi/about/", label: { en: "About", hi: "हमारे बारे में" } },
     { href: "/blog/", hiHref: "/blog/", label: { en: "Journal", hi: "लेख" } },
-    { href: "/contact/", hiHref: "/hi/contact/", label: { en: "Book", hi: "बुकिंग" } },
+    { href: "/contact/", hiHref: "/hi/contact/", label: { en: "Book", hi: "बुक करें" } },
   ],
 };
 

@@ -39,7 +39,7 @@ test.describe("Ayurveda Bhopal Static Site E2E", () => {
     // Language toggle EN -> HI
     await page.getByRole("link", { name: "हिं" }).click();
     await expect(page).toHaveURL(/\/hi\/$/);
-    await expect(page.locator("h1")).toContainText("परंपरा में निहित समग्र उपचार");
+    await expect(page.locator("h1")).toContainText("परंपरा में रचा-बसा संपूर्ण उपचार");
   });
 
   test("booking form validates, respects honeypot, and builds WhatsApp deep link", async ({

@@ -13,15 +13,15 @@ export function PackagesPageContent({ locale }: { locale: Locale }) {
     <SiteShell locale={locale} currentPath={`${prefix}/packages/`}>
       <Section tone="forest" className="py-14 sm:py-20">
         <Container>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
-            {isHi ? "पैकेज एवं मासिक सदस्यता" : "Retreats & Memberships"}
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-light">
+            {isHi ? "पैकेज और मासिक मेंबरशिप" : "Retreats & Memberships"}
           </p>
           <h1 className="mt-3 max-w-3xl font-display-xl font-medium text-ivory">
-            {isHi ? "क्यूरेटेड पैकेज और मासिक देखभाल" : "Curated Packages & Monthly Care"}
+            {isHi ? "खास पैकेज और मासिक मेंबरशिप" : "Curated Packages & Monthly Care"}
           </h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-ivory/85">
             {isHi
-              ? "गहन विश्राम के लिए अर्ध-दिवसीय रिट्रीट, कपल सुइट और नियमित स्वास्थ्य सदस्यता।"
+              ? "गहरे आराम के लिए हाफ-डे पैकेज, कपल रिट्रीट पैकेज और नियमित सेहत के लिए मासिक वेलनेस मेंबरशिप।"
               : "Thoughtfully paired rituals and monthly Dinacharya plans with priority booking in M.P. Nagar."}
           </p>
         </Container>
@@ -41,7 +41,7 @@ export function PackagesPageContent({ locale }: { locale: Locale }) {
                   <span>{pkg.duration[locale]}</span>
                   {pkg.featured && (
                     <span className="rounded-sm border border-gold/60 px-2 py-0.5 text-[11px] font-medium text-forest">
-                      {isHi ? "लोकप्रिय" : "Most Chosen"}
+                      {isHi ? "सबसे लोकप्रिय" : "Most Chosen"}
                     </span>
                   )}
                 </div>
@@ -78,7 +78,7 @@ export function PackagesPageContent({ locale }: { locale: Locale }) {
                     external
                     className="w-full"
                   >
-                    {isHi ? "व्हाट्सएप पर बुक करें" : "Book via WhatsApp"}
+                    {isHi ? "WhatsApp पर बुक करें" : "Book via WhatsApp"}
                   </Button>
                 </div>
               </article>
@@ -90,11 +90,11 @@ export function PackagesPageContent({ locale }: { locale: Locale }) {
       <Section tone="sand" hairlineTop>
         <Container>
           <SectionHeader
-            eyebrow={isHi ? "उपहार वाउचर" : "Gift Wellness"}
-            title={isHi ? "प्रियजनों के लिए आयुर्वेद गिफ्ट कार्ड" : "Gifting a calm hour"}
+            eyebrow={isHi ? "गिफ्ट वाउचर" : "Gift Wellness"}
+            title={isHi ? "अपनों के लिए सेहत और आराम का तोहफा" : "Gifting a calm hour"}
             subtitle={
               isHi
-                ? "जन्मदिन, वर्षगांठ या त्योहारों के लिए डिजिटल व प्रिंटेड गिफ्ट वाउचर उपलब्ध हैं।"
+                ? "जन्मदिन, सालगिरह या खास मौकों के लिए हमारे एम.पी. नगर केंद्र या WhatsApp से गिफ्ट वाउचर लें।"
                 : "Digital and printed sanctuary gift vouchers are available at our M.P. Nagar reception or via WhatsApp."
             }
           />
@@ -102,11 +102,13 @@ export function PackagesPageContent({ locale }: { locale: Locale }) {
             <Button
               variant="terracotta"
               href={buildWhatsAppUrl(
-                "Hello Ayurveda Bhopal, I would like to enquire about a Gift Voucher."
+                isHi
+                  ? "नमस्ते आयुर्वेद भोपाल, मुझे गिफ्ट वाउचर के बारे में जानकारी चाहिए।"
+                  : "Hello Ayurveda Bhopal, I would like to enquire about a Gift Voucher."
               )}
               external
             >
-              {isHi ? "गिफ्ट वाउचर के लिए संदेश भेजें" : "Request a Gift Voucher on WhatsApp"}
+              {isHi ? "WhatsApp पर गिफ्ट वाउचर पूछें" : "Request a Gift Voucher on WhatsApp"}
             </Button>
           </div>
         </Container>

@@ -47,10 +47,10 @@ export default function TestimonialsPage() {
                 </div>
                 <footer className="mt-6 flex items-center justify-between border-t border-gold/25 pt-4 text-sm">
                   <div>
-                    <cite className="not-italic font-medium text-forest">{t.name}</cite>
+                    <cite className="not-italic font-medium text-forest">{t.name.en}</cite>
                     <span className="block text-xs text-muted">{t.area.en}</span>
                   </div>
-                  <span className="text-xs text-muted">{t.dateLabel}</span>
+                  <span className="text-xs text-muted">{t.dateLabel.en}</span>
                 </footer>
               </blockquote>
             ))}

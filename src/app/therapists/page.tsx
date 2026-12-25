@@ -44,7 +44,7 @@ export default function TherapistsPage() {
                     <p className="mt-1 text-xs font-medium uppercase tracking-wider text-terracotta-aa">
                       {person.role.en}
                     </p>
-                    <p className="mt-3 text-sm text-charcoal">{person.credentials}</p>
+                    <p className="mt-3 text-sm text-charcoal">{person.credentials.en}</p>
                     <p className="mt-1 text-sm text-muted">
                       {person.experienceYears}+ years experience · {person.lineage.en}
                     </p>

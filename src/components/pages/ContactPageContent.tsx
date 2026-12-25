@@ -14,15 +14,15 @@ export function ContactPageContent({ locale }: { locale: Locale }) {
     <SiteShell locale={locale} currentPath={`${prefix}/contact/`}>
       <Section tone="forest" className="py-14 sm:py-20">
         <Container>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-light">
             {isHi ? "अपॉइंटमेंट बुकिंग" : "Reservations & Enquiries"}
           </p>
           <h1 className="mt-3 max-w-3xl font-display-xl font-medium text-ivory">
-            {isHi ? "भोपाल में अपना सत्र बुक करें" : "Book your session in M.P. Nagar"}
+            {isHi ? "एम.पी. नगर, भोपाल में अपना सत्र बुक करें" : "Book your session in M.P. Nagar"}
           </h1>
           <p className="mt-4 max-w-2xl text-base sm:text-lg text-ivory/85">
             {isHi
-              ? "नीचे फॉर्म भरें—आपका संदेश सीधे व्हाट्सएप पर तैयार हो जाएगा, या हमें कॉल करें।"
+              ? "नीचे दिया फॉर्म भरें—आपकी जानकारी सीधे WhatsApp संदेश में तैयार हो जाएगी, या आप हमें कॉल कर सकते हैं।"
               : "Fill in your preferred therapy and time below to prepare an instant WhatsApp booking, or call our front desk directly."}
           </p>
         </Container>
@@ -38,7 +38,7 @@ export function ContactPageContent({ locale }: { locale: Locale }) {
             <div className="min-w-0 lg:col-span-5 space-y-6">
               <div className="rounded-sm border border-gold/40 bg-ivory p-6 sm:p-8 space-y-4">
                 <h2 className="font-display-md font-medium text-forest">
-                  {isHi ? "संपर्क विवरण" : "Sanctuary Details"}
+                  {isHi ? "संपर्क और समय" : "Sanctuary Details"}
                 </h2>
                 <div className="space-y-3 text-sm text-charcoal">
                   <p className="flex items-start gap-3">
